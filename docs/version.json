@@ -1,8 +1,8 @@
 {
-    "versionCode": 37,
-    "versionName": "1.5.9.4",
+    "versionCode": 38,
+    "versionName": "1.5.9.5",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Nuevo: bot\u00f3n peque\u00f1o junto a Perfil para enviar sugerencias/arreglos (se abre un caj\u00f3n). Se agreg\u00f3 el chat \"Vox\" en la app (solo recepci\u00f3n, con la foto de la app) donde el usuario recibe respuestas del equipo. Incluye p\u00e1gina web admin (docs/support-admin.html) para ver mensajes por nombre/fecha y responder. En Supabase ejecuta SOLO una vez server/VOX_SOPORTE.sql. Si a\u00fan no lo hiciste, ejecuta tambi\u00e9n: alter table public.profiles add column if not exists last_seen bigint not null default 0; No ejecutes de nuevo los SQL anteriores ni los de estados.",
-    "sha256": "2A374EDA299E306069146CC2AA44EF75FF751CAE16000AE28FC081A976D7C799",
+    "notes": "Nuevo: pantalla de llamada rediseñada. Ahora se ve la foto de perfil de la otra persona con su portada detrás y su nombre debajo. Botones más pequeños: chat, colgar, micrófono/silenciar y altavoz. Se agregó botón Juegos que abre una barra lateral con los juegos instalados en el teléfono. Incluye soporte/sugerencias (chat Vox) y corrección de \"última vez\".",
+    "sha256": "1CAB1BCBF9B467FFA262C9806C15AFBC229A499CF43EBE785DEAFC3F1BC3FB30",
     "force": false
 }
