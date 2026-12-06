@@ -1,8 +1,8 @@
 {
-    "versionCode": 42,
-    "versionName": "1.5.9.9",
+    "versionCode": 43,
+    "versionName": "1.5.9.10",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Corrección real de login: server.js usa campo reason compatible con la app y la app muestra mejor el error del servidor. Importante: subir server/server.js corregido a GitHub y redeploy en Render. Este server guarda cuentas en memoria: tras redeploy hay que crear la cuenta de nuevo. Incluye mayúsculas/minúsculas en usuario, fondo/logo nuevo, y mejoras anteriores.",
-    "sha256": "0D98F426C9AB346E6064D22609786A4523AA5A04B68DC0EEF614A0EA37069DBA",
+    "notes": "Login/registro ahora se valida en Supabase (tabla vox_accounts), no en la memoria de Render. Así las cuentas no se pierden al reiniciar el servidor. Requiere ejecutar server/VOX_CUENTAS.sql una sola vez en Supabase y desplegar server/server.js corregido en Render. Incluye mayúsculas/minúsculas en usuario y mejoras anteriores.",
+    "sha256": "2729549C2AF549D6608E7496881C1FEB1E811AC87779B43F29BA753A4C1332E7",
     "force": false
 }
