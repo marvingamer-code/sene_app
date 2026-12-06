@@ -1,8 +1,8 @@
 {
-    "versionCode": 40,
-    "versionName": "1.5.9.7",
+    "versionCode": 41,
+    "versionName": "1.5.9.8",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Nuevo: login/registro con nuevo fondo y logo. Se quitó el texto y cuadro de características del login. El nuevo logo también aparece en notificaciones. Incluye: bloquear/quitar amigo (mantener presionado), llamadas por auricular por defecto, solo \"En línea\", corrección de llamada ocupada falsa, pantalla de llamada rediseñada, soporte/sugerencias y corrección de \"última vez\".",
-    "sha256": "266ED704A84DE295A3FCF8B811B134EC705A4E640A3B66E68F989364D3B2F3F1",
+    "notes": "Corrección de login: ya se puede escribir usuario en mayúsculas/minúsculas, mejor manejo de errores del servidor y sesión. Importante: desplegar el server/server.js corregido en Render/GitHub (soporta login/resume y arregla llamada ocupada falsa). Incluye fondo/logo nuevo en login, notificaciones con logo, bloquear/quitar amigo, audio por auricular por defecto, y mejoras anteriores.",
+    "sha256": "D9FCC895304D2CB0DE4E4EB12A2768ED826E433AED11EB6FD8DA4DA8B18145B4",
     "force": false
 }
