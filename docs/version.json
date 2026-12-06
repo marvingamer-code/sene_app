@@ -1,8 +1,8 @@
 {
-    "versionCode": 38,
-    "versionName": "1.5.9.5",
+    "versionCode": 39,
+    "versionName": "1.5.9.6",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Nuevo: pantalla de llamada rediseñada. Ahora se ve la foto de perfil de la otra persona con su portada detrás y su nombre debajo. Botones más pequeños: chat, colgar, micrófono/silenciar y altavoz. Se agregó botón Juegos que abre una barra lateral con los juegos instalados en el teléfono. Incluye soporte/sugerencias (chat Vox) y corrección de \"última vez\".",
-    "sha256": "1CAB1BCBF9B467FFA262C9806C15AFBC229A499CF43EBE785DEAFC3F1BC3FB30",
+    "notes": "Nuevo: al mantener presionado un contacto puedes Bloquear o Quitar de amigos. Las llamadas ahora suenan en el auricular (arriba) por defecto y solo en altavoz si lo activas. Se quitó el texto \"Listo para jugar\" (solo muestra En línea). Corrección de estado falso de llamada ocupada. Incluye pantalla de llamada rediseñada, soporte/sugerencias y corrección de \"última vez\".",
+    "sha256": "AE80F14D1D93A69734C1480FE3CC5F4F898E37A2EC28BD3773495CF18D03E672",
     "force": false
 }
