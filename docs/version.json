@@ -1,8 +1,8 @@
 {
-    "versionCode": 44,
-    "versionName": "1.5.9.11",
+    "versionCode": 45,
+    "versionName": "1.5.9.12",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Registro: la app comprueba en Supabase si el nombre de usuario ya existe mientras escribes, muestra 'Ese nombre de usuario ya existe' y bloquea el botón hasta que elijas otro. La base de datos impide duplicados sin distinguir mayúsculas/minúsculas (índice único). Requiere ejecutar la versión actual de server/VOX_CUENTAS.sql una vez en Supabase.",
-    "sha256": "096523116F3B864628E7EE66A19F2397D937CC6F11EDF9D93EF4EF50E5DB4E85",
+    "notes": "Corrige que la app te saque al login después de un rato: ahora, si Render reinicia o pierde la sesión, la app comprueba la cuenta en Supabase y se reconecta sin cerrar sesión. El servidor (server.js) acepta reconexiones aunque se haya reiniciado. Importante: subir el server/server.js actualizado a GitHub y redeploy en Render.",
+    "sha256": "9AC4196EBE701BB8B9EEA852F17FA481C79DD8AA0B5BAE8E5FE4331F8E7DC29C",
     "force": false
 }
