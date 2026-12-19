@@ -1,8 +1,8 @@
 {
-    "versionCode": 46,
-    "versionName": "1.5.9.13",
+    "versionCode": 47,
+    "versionName": "1.5.9.14",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Chats y grupos juntos en una pestaña Chat (como WhatsApp), barra Chat / Buscar (lupa) / Ajustes, buscador por usuario, nombre o apellido y amigos en común con el buscador vacío. Si se escribe un usuario exacto se muestra solo esa persona. IMPORTANTE: subir server/server.js y redeploy en Render.",
-    "sha256": "49E5E1912833238FF92BB92A02A6C48AF0EB420A2FC57E5E324DE0A1792FC535",
+    "notes": "Buscador más rápido: espera a que termines de escribir, busca por usuario, nombre o apellido en toda la base de datos y muestra Buscando.../sin resultados. Botón Enviado al pedir amistad, campana con solicitudes para aceptar/rechazar, perfil sin texto y sección PERSONAS QUE QUIZÁS CONOZCAS además de amigos en común. IMPORTANTE: subir server/server.js a marvingamer-code/SENE y redeploy en Render.",
+    "sha256": "F2425204ADACE512846B4660DFC715A83D22E8202603DA484A463A54C9BB380A",
     "force": false
 }
