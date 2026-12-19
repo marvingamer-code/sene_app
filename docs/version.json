@@ -1,8 +1,8 @@
 {
-    "versionCode": 45,
-    "versionName": "1.5.9.12",
+    "versionCode": 46,
+    "versionName": "1.5.9.13",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Corrige que la app te saque al login después de un rato: ahora, si Render reinicia o pierde la sesión, la app comprueba la cuenta en Supabase y se reconecta sin cerrar sesión. El servidor (server.js) acepta reconexiones aunque se haya reiniciado. Importante: subir el server/server.js actualizado a GitHub y redeploy en Render.",
-    "sha256": "9AC4196EBE701BB8B9EEA852F17FA481C79DD8AA0B5BAE8E5FE4331F8E7DC29C",
+    "notes": "Chats y grupos juntos en una pestaña Chat (como WhatsApp), barra Chat / Buscar (lupa) / Ajustes, buscador por usuario, nombre o apellido y amigos en común con el buscador vacío. Si se escribe un usuario exacto se muestra solo esa persona. IMPORTANTE: subir server/server.js y redeploy en Render.",
+    "sha256": "49E5E1912833238FF92BB92A02A6C48AF0EB420A2FC57E5E324DE0A1792FC535",
     "force": false
 }
