@@ -1,8 +1,8 @@
 {
-    "versionCode": 47,
-    "versionName": "1.5.9.14",
+    "versionCode": 48,
+    "versionName": "1.5.9.15",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Buscador más rápido: espera a que termines de escribir, busca por usuario, nombre o apellido en toda la base de datos y muestra Buscando.../sin resultados. Botón Enviado al pedir amistad, campana con solicitudes para aceptar/rechazar, perfil sin texto y sección PERSONAS QUE QUIZÁS CONOZCAS además de amigos en común. IMPORTANTE: subir server/server.js a marvingamer-code/SENE y redeploy en Render.",
-    "sha256": "F2425204ADACE512846B4660DFC715A83D22E8202603DA484A463A54C9BB380A",
+    "notes": "Solicitud de amistad queda en Enviado hasta que la acepten o rechacen (también si cierras la app). Perfil completo: sobre mí, gustos/música/películas con +, redes sociales, editor a pantalla completa, foto/portada ampliable con zoom y perfiles privados solo muestran foto y portada.",
+    "sha256": "47639D31DE83921CF3E164B49A9ADC0AE0AA4C8341492DF0609AAE6C3BFE19AB",
     "force": false
 }
