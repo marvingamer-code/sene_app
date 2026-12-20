@@ -1,8 +1,8 @@
 {
-    "versionCode": 48,
-    "versionName": "1.5.9.15",
+    "versionCode": 50,
+    "versionName": "1.5.9.17",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Solicitud de amistad queda en Enviado hasta que la acepten o rechacen (también si cierras la app). Perfil completo: sobre mí, gustos/música/películas con +, redes sociales, editor a pantalla completa, foto/portada ampliable con zoom y perfiles privados solo muestran foto y portada.",
-    "sha256": "47639D31DE83921CF3E164B49A9ADC0AE0AA4C8341492DF0609AAE6C3BFE19AB",
+    "notes": "Supabase es ahora la fuente de verdad: amigos, solicitudes, grupos y mensajes se leen y se escriben en la base de datos, no en el telefono ni en la memoria de Render. Render queda solo para presencia, llamadas y avisos en vivo.",
+    "sha256": "2F6777967582030B26B847A88819A6AF01CEBFE6F5B310D16738AB9B6A61FEBB",
     "force": false
 }
