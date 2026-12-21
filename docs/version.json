@@ -1,8 +1,8 @@
 {
-    "versionCode": 56,
-    "versionName": "1.5.9.23",
+    "versionCode": 57,
+    "versionName": "1.5.9.24",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Regeneracion de la version 56 para corregir la coincidencia SHA entre el APK publicado y version.json. Mantiene el visor unificado de estados y anade respaldo automatico para YouTube: si el reproductor IFrame no inicia, la app cambia a la pagina movil sin perder la navegacion por toques ni el control de reproduccion.",
-    "sha256": "991D92A9266EC6FAB04AE707AE379E219ADCC895F42854C12CEAE5F3FBBE052E",
+    "notes": "Version 57 para evitar el error de SHA-256 por archivos de actualizacion guardados con el numero 56. El actualizador usa ahora un nombre de descarga nuevo. Mantiene el visor unificado de estados y el respaldo automatico de YouTube cuando el reproductor IFrame no inicia.",
+    "sha256": "579D9054C771D6AB3A2CA71A324B708A850B36601081B38835BE9B034D6631E7",
     "force": false
 }
