@@ -1,8 +1,8 @@
 {
-    "versionCode": 52,
-    "versionName": "1.5.9.19",
+    "versionCode": 53,
+    "versionName": "1.5.9.20",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Estados de audio: nuevo visor estilo reproductor Spotify (fondo con portada borrosa, portada grande, slider con tiempos, play/pausa al tocar portada, chips de reproduccion, siguiente/anterior por toques tipo WhatsApp, mantener presionado para pausar). Likes en estados de audio (corazon con contador, un like por usuario) y panel de vistas/likes para el dueño.",
-    "sha256": "05E761C48F437C63A87F3FD27C74E8E4F29DD5EA520AF6D62F2FCF8232DD6033",
+    "notes": "Estados de audio: visor tipo Spotify con portada centrada, artista real guardado al publicar, slider delgado arrastrable, chips centrados, like centrado con rebote y contador, barra inferior con vistas/siguiente y safe area. Barra de progreso segmentada para audio/foto/video en todos los usuarios. Vistas y likes: se guarda y muestra el usuario que lo hace, con foto/nombre/@usuario y corazon quienes dieron like; no cuenta la vista del dueño.",
+    "sha256": "26104EB6402F30E1FFC3CD4D47497EB8EB52BC604D91158E0FC9A9B2DC7DED0E",
     "force": false
 }
