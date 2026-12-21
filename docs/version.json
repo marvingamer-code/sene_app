@@ -1,8 +1,8 @@
 {
-    "versionCode": 54,
-    "versionName": "1.5.9.21",
+    "versionCode": 55,
+    "versionName": "1.5.9.22",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Unificacion total del visor: IMAGEN, VIDEO, TEXTO e YOUTUBE usan el mismo componente que AUDIO (segmentos, header con foto real/iniciales, botones + papelera/X blancos y rojo, like centrado con rebote y contador, barra inferior con ojo y Siguiente, hoja de vistas/likes con foto/nombre/@usuario). Centro: imagen/video con fondo desenfocado y contain, autoplay, pie de foto unico con degradado, rotar como boton flotante; texto con temporizador de 5 s. Audio muestra el artista real guardado al publicar. Vistas y likes se registran con el usuario que los hace. Navegacion por toques y mantener presionado intacta. SQL de limpieza corregido a public.statuses.",
-    "sha256": "4BA357FBE0BC755A44510953B34846B59B7897CBCF2461AAFE27C8FF3DAD30A6",
+    "notes": "Visor unificado pulido: barra inferior fija con safe area en los 4 tipos, corazon centrado justo encima y pie de foto sin solapes. Header identico con degradado negro suave y sin resplandor azul. Audio con portada desenfocada 40px, separacion de 24dp, artista real debajo del titulo y chips centrados. Imagen y video con fondo negro solido, contain, esquinas de 16dp y pie legible. Video subido sin controles nativos ni Picture-in-Picture, autoplay con mute y boton Activar sonido, capa transparente sobre el video para toques (30% anterior / 70% siguiente y mantener para pausar), boton rotar flotante y sin emojis automaticos. YouTube con reproductor IFrame grande 16:9 o Shorts a pantalla completa, sin subtitulos, anotaciones ni enlace superior, capa de toques encima del iframe y acceso discreto abajo. Fade de 200ms al cambiar de estado, mismos iconos y margenes laterales de 16dp, rebote al dar like y navegacion intacta en los 4 tipos.",
+    "sha256": "769B2CCC5E1D665096978BE75833A0AE4D27FD2E20A9A2A5C755DA47353E3E6C",
     "force": false
 }
