@@ -1,8 +1,8 @@
 {
-    "versionCode": 50,
-    "versionName": "1.5.9.17",
+    "versionCode": 51,
+    "versionName": "1.5.9.18",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Supabase es ahora la fuente de verdad: amigos, solicitudes, grupos y mensajes se leen y se escriben en la base de datos, no en el telefono ni en la memoria de Render. Render queda solo para presencia, llamadas y avisos en vivo.",
-    "sha256": "2F6777967582030B26B847A88819A6AF01CEBFE6F5B310D16738AB9B6A61FEBB",
+    "notes": "Perfil: la portada ahora tiene estilo Reddit (ancho completo, empieza detras de la barra de estado, altura proporcional, fundido inferior al fondo y leve oscurecido arriba). No se toco la foto de perfil ni ninguna otra funcion.",
+    "sha256": "0C9EAEBF56C16DDC8FBC14ECE84DDCAA04B6EE99F61F7719E4A568B159BC103A",
     "force": false
 }
