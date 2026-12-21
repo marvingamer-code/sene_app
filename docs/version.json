@@ -1,8 +1,8 @@
 {
-    "versionCode": 51,
-    "versionName": "1.5.9.18",
+    "versionCode": 52,
+    "versionName": "1.5.9.19",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Perfil: la portada ahora tiene estilo Reddit (ancho completo, empieza detras de la barra de estado, altura proporcional, fundido inferior al fondo y leve oscurecido arriba). No se toco la foto de perfil ni ninguna otra funcion.",
-    "sha256": "0C9EAEBF56C16DDC8FBC14ECE84DDCAA04B6EE99F61F7719E4A568B159BC103A",
+    "notes": "Estados de audio: nuevo visor estilo reproductor Spotify (fondo con portada borrosa, portada grande, slider con tiempos, play/pausa al tocar portada, chips de reproduccion, siguiente/anterior por toques tipo WhatsApp, mantener presionado para pausar). Likes en estados de audio (corazon con contador, un like por usuario) y panel de vistas/likes para el dueño.",
+    "sha256": "05E761C48F437C63A87F3FD27C74E8E4F29DD5EA520AF6D62F2FCF8232DD6033",
     "force": false
 }
