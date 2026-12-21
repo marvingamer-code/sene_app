@@ -1,8 +1,8 @@
 {
-    "versionCode": 53,
-    "versionName": "1.5.9.20",
+    "versionCode": 54,
+    "versionName": "1.5.9.21",
     "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-    "notes": "Estados de audio: visor tipo Spotify con portada centrada, artista real guardado al publicar, slider delgado arrastrable, chips centrados, like centrado con rebote y contador, barra inferior con vistas/siguiente y safe area. Barra de progreso segmentada para audio/foto/video en todos los usuarios. Vistas y likes: se guarda y muestra el usuario que lo hace, con foto/nombre/@usuario y corazon quienes dieron like; no cuenta la vista del dueño.",
-    "sha256": "26104EB6402F30E1FFC3CD4D47497EB8EB52BC604D91158E0FC9A9B2DC7DED0E",
+    "notes": "Unificacion total del visor: IMAGEN, VIDEO, TEXTO e YOUTUBE usan el mismo componente que AUDIO (segmentos, header con foto real/iniciales, botones + papelera/X blancos y rojo, like centrado con rebote y contador, barra inferior con ojo y Siguiente, hoja de vistas/likes con foto/nombre/@usuario). Centro: imagen/video con fondo desenfocado y contain, autoplay, pie de foto unico con degradado, rotar como boton flotante; texto con temporizador de 5 s. Audio muestra el artista real guardado al publicar. Vistas y likes se registran con el usuario que los hace. Navegacion por toques y mantener presionado intacta. SQL de limpieza corregido a public.statuses.",
+    "sha256": "4BA357FBE0BC755A44510953B34846B59B7897CBCF2461AAFE27C8FF3DAD30A6",
     "force": false
 }
