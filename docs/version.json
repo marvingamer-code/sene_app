@@ -1,9 +1,10 @@
 {
-  "versionCode": 59,
-  "versionName": "1.5.9.26",
+  "versionCode": 60,
+  "versionName": "1.5.9.27",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Correcciones: al responder un estado de YouTube ya no se pueden abrir otros videos; el contador de mensajes no leídos se limpia al entrar/ver el chat; y YouTube se ve más grande con vista horizontal correcta.",
-  "sha256": "33BD97681580533006CFFD16BB15BC688DB20AC51450EB99463480207D4990B8",
+  "notes": "Estados mejorados: audio con barra de progreso del tamaño de la portada y muestra el nombre del cantante; YouTube más grande y carga al estar visible (evita pantalla negra con audio); al girar video (YouTube/subido) se oculta la barra inferior para verse mejor.",
+  "sha256": "83A62289B347985042158DBCEF205C4AF1A8ECEB084CB25FD75F95C53DCDCC81",
   "force": false
 }
+
 
