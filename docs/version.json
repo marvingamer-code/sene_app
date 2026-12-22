@@ -1,11 +1,12 @@
 {
-  "versionCode": 67,
-  "versionName": "1.5.9.34",
+  "versionCode": 68,
+  "versionName": "1.5.9.35",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Arreglo de entrega de mensajes en chats (privados y grupos): se recupera el historial al abrir el chat y tras reconectar, y se evita perder mensajes por mayúsculas o por columnas nuevas de Supabase. Al responder un estado ahora se ve la imagen del estado arriba del mensaje; si el estado expiró o se borró, dice «Estado ya expiró» en vez de una imagen rota.",
-  "sha256": "9D5F4B938F34E1E7F61DBEBB0AC81F1D98AC1B16D2040E9E423F45EC1AEFD80C",
+  "notes": "Corregido: los mensajes normales ya no muestran «Estado ya expiró» ni avisan «Respondió a tu estado». Solo las respuestas reales a un estado (id válido + tipo + dueño) muestran la imagen del estado arriba del mensaje o el aviso de expirado. Se limpian los datos de estado inválidos al recibir, cargar historial y guardar en Supabase, y el servidor también los ignora. Entrega de mensajes y compartir invitaciones de grupo se mantienen intactos.",
+  "sha256": "5426615EB68BA5E13CC26F0861DF76EFC030F57EDC43AD5A6ECFC3BB19CCA6D3",
   "force": false
 }
+
 
 
 
