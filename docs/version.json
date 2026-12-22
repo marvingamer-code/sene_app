@@ -1,11 +1,12 @@
 {
-  "versionCode": 69,
-  "versionName": "1.5.9.36",
+  "versionCode": 70,
+  "versionName": "1.5.9.37",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Al responder a un mensaje o archivo (chats privados y grupos) ahora se ve la miniatura del archivo citado arriba: fotos, videos, audios, archivos, álbumes, GIF, stickers e invitaciones. Notas de voz con onda tipo WhatsApp y barra arrastrable para adelantar o retroceder tocando o deslizando sobre la onda. Sin cambios en el envío, recepción, estados ni invitaciones de grupo.",
-  "sha256": "4B71DC926D44CE58A6EB6C9E08A4FAD9E576CDB30301A17B46B44418177CE998",
+  "notes": "En mensajes de audio, el tiempo de reproducción y la hora del mensaje van en la misma línea (ej. 0:35/1:49  9:51 am + visto). Al tocar la respuesta citada de un mensaje, el chat salta al mensaje original y lo resalta, estilo WhatsApp.",
+  "sha256": "A92A5EE352772E4D60456018E2A119B11C290F79403460B05A241B73C28EC75C",
   "force": false
 }
+
 
 
 
