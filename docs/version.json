@@ -1,9 +1,9 @@
 {
-  "versionCode": 64,
-  "versionName": "1.5.9.31",
+  "versionCode": 65,
+  "versionName": "1.5.9.32",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
   "notes": "Visor de estados: arreglos en videos de YouTube y subidos (ya no se ven cortados ni pequeños, no se reinician al girar y no se pone la pantalla negra al cambiar de estado). Si un video de YouTube no se puede reproducir dentro de la app, ahora aparece el botón Ver en YouTube.",
-  "sha256": "E87C3A3A5F928696C763C84A523FA0B0DF140DFAF068A63E39EC2D40F699E832",
+  "sha256": "6ED639A24F95546AF7324737EC483E5322C2DA6B1815909031FB21DD2208D11C",
   "force": false
 }
 
