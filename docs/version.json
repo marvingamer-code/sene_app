@@ -1,11 +1,12 @@
 {
-  "versionCode": 66,
-  "versionName": "1.5.9.33",
+  "versionCode": 67,
+  "versionName": "1.5.9.34",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Corrección importante en los chats: los mensajes normales, las respuestas a estados y los archivos ya no se muestran con el estilo de invitación a grupo. Las invitaciones de grupo (con botón Unirse) siguen funcionando solo cuando se comparte un grupo.",
-  "sha256": "613DA6B29206A47E47F61679EAC553EACE7CC556889FED623F87DF6EA3A57F25",
+  "notes": "Arreglo de entrega de mensajes en chats (privados y grupos): se recupera el historial al abrir el chat y tras reconectar, y se evita perder mensajes por mayúsculas o por columnas nuevas de Supabase. Al responder un estado ahora se ve la imagen del estado arriba del mensaje; si el estado expiró o se borró, dice «Estado ya expiró» en vez de una imagen rota.",
+  "sha256": "9D5F4B938F34E1E7F61DBEBB0AC81F1D98AC1B16D2040E9E423F45EC1AEFD80C",
   "force": false
 }
+
 
 
 
