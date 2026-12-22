@@ -1,9 +1,9 @@
 {
-  "versionCode": 58,
-  "versionName": "1.5.9.25",
+  "versionCode": 59,
+  "versionName": "1.5.9.26",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Nueva función para responder a estados: en estados de otras personas aparece el botón Responder, puedes escribir y enviar sin salir del visor, y en el chat llega la respuesta con una tarjetita del estado (al tocarla abre ese estado; si ya expiró avisa que no está disponible). También incluye mejoras del visor de estados y corrección de reproducción de YouTube.",
-  "sha256": "F0B79118D55173E3BB022C689E2262F393D42E430CD3F7DABC9221DCC54291CD",
+  "notes": "Correcciones: al responder un estado de YouTube ya no se pueden abrir otros videos; el contador de mensajes no leídos se limpia al entrar/ver el chat; y YouTube se ve más grande con vista horizontal correcta.",
+  "sha256": "33BD97681580533006CFFD16BB15BC688DB20AC51450EB99463480207D4990B8",
   "force": false
 }
 
