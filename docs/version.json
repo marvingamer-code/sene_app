@@ -1,11 +1,12 @@
 {
-  "versionCode": 68,
-  "versionName": "1.5.9.35",
+  "versionCode": 69,
+  "versionName": "1.5.9.36",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Corregido: los mensajes normales ya no muestran «Estado ya expiró» ni avisan «Respondió a tu estado». Solo las respuestas reales a un estado (id válido + tipo + dueño) muestran la imagen del estado arriba del mensaje o el aviso de expirado. Se limpian los datos de estado inválidos al recibir, cargar historial y guardar en Supabase, y el servidor también los ignora. Entrega de mensajes y compartir invitaciones de grupo se mantienen intactos.",
-  "sha256": "5426615EB68BA5E13CC26F0861DF76EFC030F57EDC43AD5A6ECFC3BB19CCA6D3",
+  "notes": "Al responder a un mensaje o archivo (chats privados y grupos) ahora se ve la miniatura del archivo citado arriba: fotos, videos, audios, archivos, álbumes, GIF, stickers e invitaciones. Notas de voz con onda tipo WhatsApp y barra arrastrable para adelantar o retroceder tocando o deslizando sobre la onda. Sin cambios en el envío, recepción, estados ni invitaciones de grupo.",
+  "sha256": "4B71DC926D44CE58A6EB6C9E08A4FAD9E576CDB30301A17B46B44418177CE998",
   "force": false
 }
+
 
 
 
