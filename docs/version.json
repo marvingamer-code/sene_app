@@ -1,10 +1,11 @@
 {
-  "versionCode": 61,
-  "versionName": "1.5.9.28",
+  "versionCode": 62,
+  "versionName": "1.5.9.29",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Estados: audio muestra nombre del cantante (no tu usuario); YouTube más grande (viewport completo) y mejor en pantalla completa; al girar video/YouTube se ocultan barras inferior y del sistema para verse centrado/profesional.",
-  "sha256": "1A895F624EA71377C86852EA8375CA44ED9F1ECBBD4D34F7E29D886203F444A3",
+  "notes": "Visor de estados: videos (subidos y YouTube) se ven grandes, centrados y sin recortes (horizontal/vertical, Shorts), con mejor pantalla completa al girar y controles superpuestos. Incluye fixes previos de audio/cantante y respuesta a estados.",
+  "sha256": "2F79892C2203BB8600D74CA1D7ED346AD5840ABC72A752B55CE9E2AA46E8133F",
   "force": false
 }
+
 
 
