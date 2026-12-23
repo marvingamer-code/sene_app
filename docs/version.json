@@ -1,11 +1,12 @@
 {
-  "versionCode": 70,
-  "versionName": "1.5.9.37",
+  "versionCode": 71,
+  "versionName": "1.5.9.38",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "En mensajes de audio, el tiempo de reproducción y la hora del mensaje van en la misma línea (ej. 0:35/1:49  9:51 am + visto). Al tocar la respuesta citada de un mensaje, el chat salta al mensaje original y lo resalta, estilo WhatsApp.",
-  "sha256": "A92A5EE352772E4D60456018E2A119B11C290F79403460B05A241B73C28EC75C",
+  "notes": "El chat «Vox» ahora aparece como contacto en la lista de chats y se actualiza solo al conectar, para recibir avisos y mensajes del administrador. Bloqueo de cuentas desde el panel del administrador.",
+  "sha256": "0BCF566C11351D734DD2F8D604AE529202149EA0627C1F3B01167D6477B1FDBA",
   "force": false
 }
+
 
 
 
