@@ -1,9 +1,9 @@
 {
-  "versionCode": 72,
-  "versionName": "1.5.9.39",
+  "versionCode": 73,
+  "versionName": "1.5.9.40",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Buscar ahora muestra personas en tarjetas horizontales (deslizar). Perfil con iconos de redes sociales. Llamadas con aviso push para sonar aunque la otra persona esté fuera de la app.",
-  "sha256": "A8E587E00F7B3DEE6ACCF7A5F492ACB718A00771B35911989EDF005727A55886",
+  "notes": "Ajustes mas limpios (sin quitar funciones). Llamadas a usuarios desconectados con notificacion push.",
+  "sha256": "C9AA6ADE6178910EB4E8729FB5645D2067B35B65F1BD90410226A794B4E5D92E",
   "force": false
 }
 
