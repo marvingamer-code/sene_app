@@ -34,7 +34,7 @@
       background: rgba(15, 23, 32, .95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
-      padding: 16px 20px;
+      padding: 14px 20px 0;
     }
 
     h1 {
@@ -48,6 +48,38 @@
       margin-top: 4px;
     }
 
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      background: rgba(52, 211, 153, .08);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
     .wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -55,6 +87,10 @@
       display: grid;
       grid-template-columns: 320px 1fr;
       gap: 16px;
+    }
+
+    .wrap.single {
+      grid-template-columns: 1fr;
     }
 
     .card {
@@ -74,8 +110,30 @@
       gap: 8px;
     }
 
+    .search {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search input {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #101b24;
+      color: var(--text);
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .search input:focus,
+    textarea:focus {
+      outline: 2px solid rgba(52, 211, 153, .35);
+      border-color: var(--accent);
+    }
+
     .users {
-      max-height: calc(100vh - 170px);
+      max-height: calc(100vh - 230px);
       overflow: auto;
     }
 
@@ -111,7 +169,7 @@
     .chat {
       display: flex;
       flex-direction: column;
-      min-height: calc(100vh - 170px);
+      min-height: calc(100vh - 230px);
     }
 
     .messages {
@@ -121,6 +179,8 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      max-height: calc(100vh - 380px);
+      min-height: 240px;
     }
 
     .msg {
@@ -171,11 +231,6 @@
       font: inherit;
     }
 
-    textarea:focus {
-      outline: 2px solid rgba(52, 211, 153, .35);
-      border-color: var(--accent);
-    }
-
     .row {
       display: flex;
       gap: 10px;
@@ -202,6 +257,16 @@
       color: var(--text);
     }
 
+    .danger {
+      background: rgba(248, 113, 113, .18);
+      color: #fecaca;
+    }
+
+    .small {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
     button:disabled {
       opacity: .55;
       cursor: not-allowed;
@@ -222,7 +287,70 @@
       font-size: 14px;
     }
 
-    @media (max-width: 900px) {
+    .attach-chip {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #203242;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .attach-chip.show {
+      display: inline-flex;
+    }
+
+    .attach-chip button {
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: calc(100vh - 260px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      background: var(--card);
+    }
+
+    .hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-all;
+      max-width: 340px;
+    }
+
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    @media(max-width: 900px) {
       .wrap {
         grid-template-columns: 1fr;
       }
@@ -241,33 +369,138 @@
     <h1>VOX · Buzón de sugerencias</h1>
     <div class="sub">Mensajes enviados desde la app. Responde aquí y el usuario lo verá en el chat “Vox” (solo
       recepción).</div>
+    <div class="tabs">
+      <button class="tab active" data-tab="inbox">Buzón y chats</button>
+      <button class="tab" data-tab="broadcast">Difusión a todos</button>
+      <button class="tab" data-tab="users">Usuarios y contraseñas</button>
+      <button class="tab" data-tab="blocked">Bloqueados</button>
+    </div>
   </header>
 
-  <div class="wrap">
-    <section class="card">
-      <div class="panel-title">
-        <span>Personas</span>
-        <button class="ghost" id="refreshBtn">Actualizar</button>
-      </div>
-      <div class="users" id="users"></div>
-    </section>
-
-    <section class="card chat">
-      <div class="panel-title">
-        <span id="chatTitle">Selecciona una persona</span>
-        <span class="status" id="count"></span>
-      </div>
-      <div class="messages" id="messages">
-        <div class="empty">Aquí aparecerán los mensajes.</div>
-      </div>
-      <div class="composer">
-        <textarea id="reply" placeholder="Escribe una respuesta para esta persona..." disabled></textarea>
-        <div class="row">
-          <div class="status" id="status">Configura Supabase y pulsa Actualizar.</div>
-          <button class="primary" id="sendBtn" disabled>Enviar respuesta</button>
+  <!-- 1) BUZÓN / CHAT 1 A 1 -->
+  <div class="view active" id="view-inbox">
+    <div class="wrap">
+      <section class="card">
+        <div class="panel-title">
+          <span>Personas</span>
+          <button class="ghost small" id="refreshBtn">Actualizar</button>
         </div>
-      </div>
-    </section>
+        <div class="search">
+          <input id="inboxSearch" placeholder="Buscar usuario o nombre..." autocomplete="off">
+        </div>
+        <div class="users" id="users"></div>
+      </section>
+
+      <section class="card chat">
+        <div class="panel-title">
+          <span id="chatTitle">Selecciona una persona</span>
+          <span class="status" id="count"></span>
+        </div>
+        <div class="messages" id="messages">
+          <div class="empty">Aquí aparecerán los mensajes.</div>
+        </div>
+        <div class="composer">
+          <div class="attach-chip" id="attachChipInbox">
+            <span id="attachNameInbox"></span>
+            <button class="ghost small" data-clear-attach="inbox">Quitar</button>
+          </div>
+          <textarea id="reply" placeholder="Escribe un mensaje para esta persona..." disabled></textarea>
+          <div class="row">
+            <div class="status" id="status">Configura Supabase y pulsa Actualizar.</div>
+            <div class="row">
+              <input type="file" id="fileInbox" hidden>
+              <button class="ghost small" id="attachInbox" disabled>📎 Archivo</button>
+              <button class="primary" id="sendBtn" disabled>Enviar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 2) DIFUSIÓN A TODOS LOS USUARIOS -->
+  <div class="view" id="view-broadcast">
+    <div class="wrap single">
+      <section class="card">
+        <div class="panel-title">
+          <span>Enviar mensaje a TODOS los usuarios de VOX</span>
+          <span class="status" id="broadcastCount"></span>
+        </div>
+        <div class="composer">
+          <div class="attach-chip" id="attachChipBroadcast">
+            <span id="attachNameBroadcast"></span>
+            <button class="ghost small" data-clear-attach="broadcast">Quitar</button>
+          </div>
+          <textarea id="broadcastText" placeholder="Escribe el aviso o mensaje que recibirán todos en el chat «Vox»..."></textarea>
+          <div class="row">
+            <div class="status" id="broadcastStatus">El mensaje llega al chat «Vox» de cada usuario (solo lectura).</div>
+            <div class="row">
+              <input type="file" id="fileBroadcast" hidden>
+              <button class="ghost small" id="attachBroadcast">📎 Adjuntar archivo</button>
+              <button class="primary" id="sendBroadcastBtn">Enviar a todos</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 3) USUARIOS Y CONTRASEÑAS -->
+  <div class="view" id="view-users">
+    <div class="wrap single">
+      <section class="card">
+        <div class="panel-title">
+          <span>Cuentas registradas</span>
+          <span class="status" id="usersCount"></span>
+        </div>
+        <div class="search">
+          <input id="accountsSearch" placeholder="Escribe el usuario para buscarlo..." autocomplete="off">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Nombre</th>
+                <th>Contraseña (hash SHA-256)</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="accountsBody">
+              <tr><td colspan="5" class="empty">Cargando cuentas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 4) BLOQUEADOS -->
+  <div class="view" id="view-blocked">
+    <div class="wrap single">
+      <section class="card">
+        <div class="panel-title">
+          <span>Usuarios bloqueados</span>
+          <span class="status" id="blockedCount"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Motivo</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="blockedBody">
+              <tr><td colspan="4" class="empty">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </div>
 
   <script>
@@ -281,7 +514,11 @@
     if (_pin !== CONFIG.ADMIN_PIN) { document.body.innerHTML = '<div style="padding:40px;color:#fff;font-family:system-ui">Acceso denegado.</div>'; throw new Error('Acceso denegado'); }
 
     let allMessages = [];
+    let accounts = [];
+    let blocked = [];
     let selectedUser = null;
+    const attachments = { inbox: null, broadcast: null };
+    const shownHashes = new Set();
 
     const usersEl = document.getElementById('users');
     const messagesEl = document.getElementById('messages');
@@ -291,11 +528,26 @@
     const replyEl = document.getElementById('reply');
     const sendBtn = document.getElementById('sendBtn');
     const refreshBtn = document.getElementById('refreshBtn');
+    const inboxSearch = document.getElementById('inboxSearch');
+    const accountsSearch = document.getElementById('accountsSearch');
 
     function headers(extra = {}) {
       const h = { 'apikey': CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json', ...extra };
       if (!String(CONFIG.SUPABASE_ANON_KEY).startsWith('sb_')) h['Authorization'] = 'Bearer ' + CONFIG.SUPABASE_ANON_KEY;
       return h;
+    }
+
+    async function api(path, options = {}) {
+      const res = await fetch(CONFIG.SUPABASE_URL + path, { ...options, headers: headers(options.headers || {}) });
+      if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + (await res.text()).slice(0, 300));
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
     function fmtDate(ts) {
@@ -309,12 +561,17 @@
       return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
+    function accountName(username) {
+      const a = accounts.find(x => (x.username || '').toLowerCase() === String(username || '').toLowerCase());
+      return a ? ([a.first_name, a.last_name].filter(Boolean).join(' ').trim() || a.username) : username;
+    }
+
     function groupByUser(messages) {
       const map = new Map();
       for (const m of messages) {
         const u = (m.username || '').toLowerCase();
         if (!u) continue;
-        if (!map.has(u)) map.set(u, { username: u, displayName: m.display_name || u, lastAt: 0, lastMsg: '', messages: [] });
+        if (!map.has(u)) map.set(u, { username: u, displayName: m.display_name || accountName(u), lastAt: 0, lastMsg: '', messages: [] });
         const g = map.get(u);
         if (m.display_name) g.displayName = m.display_name;
         const at = Date.parse(m.created_at || '') || 0;
@@ -326,11 +583,21 @@
 
     function renderUsers() {
       const groups = groupByUser(allMessages);
-      if (!groups.length) { usersEl.innerHTML = '<div class="empty">No hay mensajes todavía.</div>'; return; }
-      usersEl.innerHTML = groups.map(g => `
+      const byName = new Map(groups.map(g => [g.username, g]));
+      for (const a of accounts) {
+        const u = (a.username || '').toLowerCase();
+        if (!u || byName.has(u)) continue;
+        byName.set(u, { username: u, displayName: accountName(u), lastAt: 0, lastMsg: '', messages: [] });
+      }
+      const q = (inboxSearch.value || '').trim().toLowerCase();
+      const list = [...byName.values()]
+        .filter(g => !q || g.username.includes(q) || (g.displayName || '').toLowerCase().includes(q))
+        .sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0) || a.username.localeCompare(b.username));
+      if (!list.length) { usersEl.innerHTML = '<div class="empty">No hay usuarios.</div>'; return; }
+      usersEl.innerHTML = list.map(g => `
     <div class="user ${selectedUser === g.username ? 'active' : ''}" data-user="${escapeHtml(g.username)}">
       <div class="name">${escapeHtml(g.displayName || g.username)} <span style="color:var(--muted);font-weight:500">(@${escapeHtml(g.username)})</span></div>
-      <div class="meta">${escapeHtml(fmtDate(g.lastAt))} · ${escapeHtml(g.lastMsg).slice(0, 60)}</div>
+      <div class="meta">${g.messages.length ? escapeHtml(fmtDate(g.lastAt)) + ' · ' : 'Sin mensajes · '}${escapeHtml(g.lastMsg).slice(0, 60)}</div>
     </div>`).join('');
       usersEl.querySelectorAll('.user').forEach(el => el.addEventListener('click', () => {
         selectedUser = el.dataset.user;
@@ -342,39 +609,35 @@
     function renderChat() {
       const groups = groupByUser(allMessages);
       const g = groups.find(x => x.username === selectedUser);
+      const title = selectedUser ? `${accountName(selectedUser)} (@${selectedUser})` : 'Selecciona una persona';
+      chatTitleEl.textContent = title;
+      countEl.textContent = g ? `${g.messages.length} mensaje(s)` : '';
       if (!g) {
-        chatTitleEl.textContent = 'Selecciona una persona';
-        countEl.textContent = '';
-        messagesEl.innerHTML = '<div class="empty">Aquí aparecerán los mensajes.</div>';
-        replyEl.disabled = true; sendBtn.disabled = true;
-        return;
-      }
-      chatTitleEl.textContent = `${g.displayName} (@${g.username})`;
-      countEl.textContent = `${g.messages.length} mensaje(s)`;
-      replyEl.disabled = false; sendBtn.disabled = false;
-      messagesEl.innerHTML = g.messages.map(m => {
-        const fromVox = !!m.from_vox;
-        return `<div class="msg ${fromVox ? 'vox' : 'user'}">
+        messagesEl.innerHTML = '<div class="empty">Escribe a esta persona y el mensaje aparecerá en su chat «Vox».</div>';
+      } else {
+        messagesEl.innerHTML = g.messages.map(m => {
+          const fromVox = !!m.from_vox;
+          return `<div class="msg ${fromVox ? 'vox' : 'user'}">
       <div>${escapeHtml(m.message || '')}</div>
       <div class="time">${fromVox ? 'VOX' : escapeHtml(g.displayName)} · ${escapeHtml(fmtDate(Date.parse(m.created_at || '')))}</div>
     </div>`;
-      }).join('');
-      messagesEl.scrollTop = messagesEl.scrollHeight;
+        }).join('');
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+      replyEl.disabled = !selectedUser;
+      sendBtn.disabled = !selectedUser;
+      document.getElementById('attachInbox').disabled = !selectedUser;
     }
 
     async function loadMessages() {
       statusEl.textContent = 'Cargando...'; statusEl.className = 'status';
       refreshBtn.disabled = true;
       try {
-        const url = `${CONFIG.SUPABASE_URL}/rest/v1/${CONFIG.TABLE}?select=id,username,display_name,message,from_vox,created_at&order=created_at.asc&limit=1000`;
-        const res = await fetch(url, { headers: headers() });
-        if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
-        allMessages = await res.json();
+        allMessages = await api(`/rest/v1/${CONFIG.TABLE}?select=id,username,display_name,message,from_vox,created_at&order=created_at.asc&limit=5000`);
         statusEl.textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-PA');
         renderUsers();
         renderChat();
       } catch (e) {
-        console.error(e);
         statusEl.textContent = 'Error: ' + (e.message || e);
         statusEl.className = 'status error';
       } finally {
@@ -382,33 +645,262 @@
       }
     }
 
-    async function sendReply() {
-      const text = replyEl.value.trim();
-      if (!selectedUser || !text) return;
-      sendBtn.disabled = true; statusEl.textContent = 'Enviando...'; statusEl.className = 'status';
+    async function loadAccounts() {
       try {
-        const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/${CONFIG.TABLE}`, {
-          method: 'POST',
-          headers: headers({ 'Prefer': 'return=minimal' }),
-          body: JSON.stringify({ username: selectedUser, display_name: 'VOX', message: text, from_vox: true })
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + await res.text());
-        replyEl.value = '';
-        statusEl.textContent = 'Respuesta enviada.';
-        await loadMessages();
+        accounts = await api('/rest/v1/vox_accounts?select=username,first_name,last_name,password_hash,created_at&order=username.asc&limit=5000');
+        document.getElementById('usersCount').textContent = `${accounts.length} cuenta(s)`;
+        document.getElementById('broadcastCount').textContent = `${accounts.length} usuario(s) recibirán el mensaje`;
+        renderUsers();
+        renderAccounts();
       } catch (e) {
-        console.error(e);
-        statusEl.textContent = 'Error al enviar: ' + (e.message || e);
-        statusEl.className = 'status error';
-      } finally {
-        sendBtn.disabled = !selectedUser;
+        document.getElementById('accountsBody').innerHTML = `<tr><td colspan="5" class="empty error">Error: ${escapeHtml(e.message || e)}</td></tr>`;
       }
     }
 
-    refreshBtn.addEventListener('click', loadMessages);
-    sendBtn.addEventListener('click', sendReply);
-    replyEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) sendReply(); });
-    loadMessages();
+    async function loadBlocked() {
+      try {
+        blocked = await api('/rest/v1/vox_blocked_users?select=username,reason,created_at&order=created_at.desc&limit=5000');
+        document.getElementById('blockedCount').textContent = `${blocked.length} bloqueado(s)`;
+        renderBlocked();
+        renderAccounts();
+      } catch (e) {
+        document.getElementById('blockedBody').innerHTML = `<tr><td colspan="4" class="empty error">Error: ${escapeHtml(e.message || e)}</td></tr>`;
+      }
+    }
+
+    function renderAccounts() {
+      const blockedSet = new Set(blocked.map(b => (b.username || '').toLowerCase()));
+      const q = (accountsSearch.value || '').trim().toLowerCase();
+      const list = accounts.filter(a => {
+        const full = `${a.username || ''} ${a.first_name || ''} ${a.last_name || ''}`.toLowerCase();
+        return !q || full.includes(q);
+      });
+      if (!list.length) {
+        document.getElementById('accountsBody').innerHTML = '<tr><td colspan="5" class="empty">No hay cuentas que coincidan.</td></tr>';
+        return;
+      }
+      document.getElementById('accountsBody').innerHTML = list.map(a => {
+        const u = a.username;
+        const isBlocked = blockedSet.has(u.toLowerCase());
+        const visible = shownHashes.has(u.toLowerCase());
+        const hash = visible ? escapeHtml(a.password_hash || '') : '••••••••••••••••';
+        return `<tr>
+      <td><strong>${escapeHtml(u)}</strong></td>
+      <td>${escapeHtml([a.first_name, a.last_name].filter(Boolean).join(' '))}</td>
+      <td><span class="hash">${hash}</span> <button class="ghost small" data-hash="${escapeHtml(u)}">${visible ? 'Ocultar' : 'Ver'}</button></td>
+      <td>${isBlocked ? '<span style="color:var(--danger)">Bloqueado</span>' : 'Activo'}</td>
+      <td><div class="actions-cell">
+        <button class="ghost small" data-chat-user="${escapeHtml(u)}">Chatear</button>
+        <button class="ghost small" data-reset="${escapeHtml(u)}">Cambiar contraseña</button>
+        <button class="ghost small" data-toggle-block="${escapeHtml(u)}" data-blocked="${isBlocked}">${isBlocked ? 'Desbloquear' : 'Bloquear'}</button>
+        <button class="danger small" data-delete="${escapeHtml(u)}">Eliminar</button>
+      </div></td>
+    </tr>`;
+      }).join('');
+
+      document.querySelectorAll('[data-hash]').forEach(btn => btn.addEventListener('click', () => {
+        const u = btn.dataset.hash.toLowerCase();
+        if (shownHashes.has(u)) shownHashes.delete(u); else shownHashes.add(u);
+        renderAccounts();
+      }));
+      document.querySelectorAll('[data-chat-user]').forEach(btn => btn.addEventListener('click', () => {
+        selectedUser = btn.dataset.chatUser.toLowerCase();
+        switchTab('inbox');
+        renderUsers();
+        renderChat();
+        replyEl.focus();
+      }));
+      document.querySelectorAll('[data-reset]').forEach(btn => btn.addEventListener('click', () => resetPassword(btn.dataset.reset)));
+      document.querySelectorAll('[data-toggle-block]').forEach(btn => btn.addEventListener('click', () => toggleBlock(btn.dataset.toggleBlock, btn.dataset.blocked === 'true')));
+      document.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click', () => deleteAccount(btn.dataset.delete)));
+    }
+
+    async function resetPassword(username) {
+      const pass = prompt(`Nueva contraseña para @${username} (mínimo 6 caracteres):`);
+      if (pass === null) return;
+      if (pass.trim().length < 6) { alert('La contraseña debe tener mínimo 6 caracteres.'); return; }
+      if (!confirm(`¿Guardar la nueva contraseña para @${username}? El usuario deberá usarla para entrar.`)) return;
+      try {
+        const hash = await sha256Hex(pass);
+        await api(`/rest/v1/vox_accounts?username=eq.${encodeURIComponent(username)}`, {
+          method: 'PATCH',
+          headers: { 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ password_hash: hash })
+        });
+        alert(`Listo: la nueva contraseña de @${username} ya está guardada.`);
+        await loadAccounts();
+      } catch (e) { alert('No se pudo cambiar: ' + (e.message || e)); }
+    }
+
+    async function toggleBlock(username, isBlocked) {
+      if (!isBlocked) {
+        const reason = prompt(`Motivo para bloquear a @${username} (opcional):`) || '';
+        try {
+          await api('/rest/v1/vox_blocked_users', {
+            method: 'POST',
+            headers: { 'Prefer': 'return=minimal' },
+            body: JSON.stringify({ username: username.toLowerCase(), reason: reason.trim().slice(0, 200) })
+          });
+          await loadBlocked();
+        } catch (e) { alert('No se pudo bloquear: ' + (e.message || e)); }
+      } else {
+        if (!confirm(`¿Desbloquear a @${username}?`)) return;
+        try {
+          await api(`/rest/v1/vox_blocked_users?username=eq.${encodeURIComponent(username)}`, { method: 'DELETE' });
+          await loadBlocked();
+        } catch (e) { alert('No se pudo desbloquear: ' + (e.message || e)); }
+      }
+    }
+
+    async function deleteAccount(username) {
+      if (!confirm(`¿ELIMINAR la cuenta de @${username}? No podrá volver a entrar a VOX. Sus mensajes anteriores no se borran.`)) return;
+      try {
+        await api(`/rest/v1/vox_accounts?username=eq.${encodeURIComponent(username)}`, { method: 'DELETE' });
+        await api(`/rest/v1/vox_blocked_users?username=eq.${encodeURIComponent(username)}`, { method: 'DELETE' });
+        await loadAccounts();
+      } catch (e) { alert('No se pudo eliminar: ' + (e.message || e)); }
+    }
+
+    function renderBlocked() {
+      const body = document.getElementById('blockedBody');
+      if (!blocked.length) { body.innerHTML = '<tr><td colspan="4" class="empty">No hay usuarios bloqueados.</td></tr>'; return; }
+      body.innerHTML = blocked.map(b => `<tr>
+      <td><strong>${escapeHtml(b.username)}</strong></td>
+      <td>${escapeHtml(b.reason || '—')}</td>
+      <td>${escapeHtml(fmtDate(b.created_at))}</td>
+      <td><button class="ghost small" data-unblock="${escapeHtml(b.username)}">Desbloquear</button></td>
+    </tr>`).join('');
+      body.querySelectorAll('[data-unblock]').forEach(btn => btn.addEventListener('click', () => toggleBlock(btn.dataset.unblock, true)));
+    }
+
+    // ---- Subida de archivos al bucket "Vox" --------------------
+    function mediaKind(file) {
+      const mime = (file.type || '').toLowerCase();
+      const ext = (file.name || '').split('.').pop().toLowerCase();
+      if (mime.startsWith('image/') || ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'].includes(ext)) return 'image';
+      if (mime.startsWith('video/') || ['mp4', 'mov', 'mkv', 'webm', '3gp'].includes(ext)) return 'video';
+      if (mime.startsWith('audio/') || ['m4a', 'mp3', 'ogg', 'wav', 'aac'].includes(ext)) return 'audio';
+      return 'file';
+    }
+
+    async function uploadAttachment(slot, file) {
+      const status = slot === 'inbox' ? statusEl : document.getElementById('broadcastStatus');
+      status.textContent = 'Subiendo ' + file.name + '...'; status.className = 'status';
+      const ext = (file.name || '').split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
+      const path = `Vox/admin_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      try {
+        const res = await fetch(`${CONFIG.SUPABASE_URL}/storage/v1/object/${path}`, {
+          method: 'POST',
+          headers: {
+            'apikey': CONFIG.SUPABASE_ANON_KEY,
+            'Content-Type': file.type || 'application/octet-stream',
+            'x-upsert': 'false'
+          },
+          body: file
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + (await res.text()).slice(0, 200));
+        attachments[slot] = { path, name: file.name || 'archivo', size: file.size || 0, mime: file.type || '', kind: mediaKind(file) };
+        document.getElementById('attachName' + (slot === 'inbox' ? 'Inbox' : 'Broadcast')).textContent = '📎 ' + attachments[slot].name;
+        document.getElementById('attachChip' + (slot === 'inbox' ? 'Inbox' : 'Broadcast')).classList.add('show');
+        status.textContent = 'Archivo listo para enviar.'; status.className = 'status';
+      } catch (e) {
+        status.textContent = 'Error al subir: ' + (e.message || e); status.className = 'status error';
+      }
+    }
+
+    function messageBody(slot, text) {
+      const att = attachments[slot];
+      const caption = (text || '').trim();
+      if (!att) return caption;
+      if (att.kind === 'image') return `[[img]]${att.path}${caption ? '\n' + caption : ''}`;
+      if (att.kind === 'video') return `[[vid]]${att.path}${caption ? '\n' + caption : ''}`;
+      if (att.kind === 'audio') return `[[aud]]${att.path}`;
+      return `[[file]]${JSON.stringify({ p: att.path, k: 'file', n: att.name, s: att.size, m: att.mime })}`;
+    }
+
+    function clearAttachment(slot) {
+      attachments[slot] = null;
+      document.getElementById('attachChip' + (slot === 'inbox' ? 'Inbox' : 'Broadcast')).classList.remove('show');
+      document.getElementById('file' + (slot === 'inbox' ? 'Inbox' : 'Broadcast')).value = '';
+    }
+
+    // ---- Enviar al buzón / chat 1 a 1 --------------------------
+    async function sendInbox() {
+      const body = messageBody('inbox', replyEl.value);
+      if (!selectedUser || !body) return;
+      sendBtn.disabled = true; statusEl.textContent = 'Enviando...'; statusEl.className = 'status';
+      try {
+        await api('/rest/v1/' + CONFIG.TABLE, {
+          method: 'POST',
+          headers: { 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ username: selectedUser, display_name: 'VOX', message: body.slice(0, 10000), from_vox: true })
+        });
+        replyEl.value = '';
+        clearAttachment('inbox');
+        statusEl.textContent = 'Mensaje enviado.'; statusEl.className = 'status';
+        await loadMessages();
+      } catch (e) {
+        statusEl.textContent = 'Error al enviar: ' + (e.message || e); statusEl.className = 'status error';
+      } finally { sendBtn.disabled = !selectedUser; }
+    }
+
+    // ---- Difusión a todos -------------------------------------
+    async function sendBroadcast() {
+      const payload = messageBody('broadcast', document.getElementById('broadcastText').value);
+      if (!payload) { alert('Escribe un mensaje o adjunta un archivo.'); return; }
+      const status = document.getElementById('broadcastStatus');
+      const btn = document.getElementById('sendBroadcastBtn');
+      try {
+        await loadAccounts();
+        const users = accounts.map(a => a.username).filter(Boolean);
+        if (!users.length) { alert('No hay cuentas registradas.'); return; }
+        if (!confirm(`¿Enviar este mensaje a las ${users.length} cuentas registradas? Llegará al chat «Vox» de cada una.`)) return;
+        btn.disabled = true;
+        const text = payload.slice(0, 10000);
+        const chunkSize = 200;
+        let sent = 0;
+        for (let i = 0; i < users.length; i += chunkSize) {
+          const rows = users.slice(i, i + chunkSize).map(u => ({
+            username: u, display_name: 'VOX', message: text, from_vox: true
+          }));
+          status.textContent = `Enviando... ${sent}/${users.length}`; status.className = 'status';
+          await api('/rest/v1/' + CONFIG.TABLE, {
+            method: 'POST',
+            headers: { 'Prefer': 'return=minimal' },
+            body: JSON.stringify(rows)
+          });
+          sent += rows.length;
+        }
+        document.getElementById('broadcastText').value = '';
+        clearAttachment('broadcast');
+        status.textContent = `✅ Enviado a ${sent} usuario(s).`; status.className = 'status';
+        await loadMessages();
+      } catch (e) {
+        status.textContent = 'Error al enviar: ' + (e.message || e); status.className = 'status error';
+      } finally { btn.disabled = false; }
+    }
+
+    // ---- Pestañas y eventos -----------------------------------
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+    }
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+    refreshBtn.addEventListener('click', () => Promise.all([loadMessages(), loadAccounts(), loadBlocked()]));
+    inboxSearch.addEventListener('input', renderUsers);
+    accountsSearch.addEventListener('input', renderAccounts);
+    sendBtn.addEventListener('click', sendInbox);
+    document.getElementById('sendBroadcastBtn').addEventListener('click', sendBroadcast);
+    replyEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) sendInbox(); });
+
+    document.getElementById('attachInbox').addEventListener('click', () => document.getElementById('fileInbox').click());
+    document.getElementById('attachBroadcast').addEventListener('click', () => document.getElementById('fileBroadcast').click());
+    document.getElementById('fileInbox').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) uploadAttachment('inbox', f); });
+    document.getElementById('fileBroadcast').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) uploadAttachment('broadcast', f); });
+    document.querySelectorAll('[data-clear-attach]').forEach(btn => btn.addEventListener('click', () => clearAttachment(btn.dataset.clearAttach)));
+
+    Promise.all([loadMessages(), loadAccounts(), loadBlocked()]);
   </script>
 </body>
 
