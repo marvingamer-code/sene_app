@@ -1,9 +1,9 @@
 {
-  "versionCode": 71,
-  "versionName": "1.5.9.38",
+  "versionCode": 72,
+  "versionName": "1.5.9.39",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "El chat «Vox» ahora aparece como contacto en la lista de chats y se actualiza solo al conectar, para recibir avisos y mensajes del administrador. Bloqueo de cuentas desde el panel del administrador.",
-  "sha256": "0BCF566C11351D734DD2F8D604AE529202149EA0627C1F3B01167D6477B1FDBA",
+  "notes": "Buscar ahora muestra personas en tarjetas horizontales (deslizar). Perfil con iconos de redes sociales. Llamadas con aviso push para sonar aunque la otra persona esté fuera de la app.",
+  "sha256": "A8E587E00F7B3DEE6ACCF7A5F492ACB718A00771B35911989EDF005727A55886",
   "force": false
 }
 
