@@ -1,17 +1,8 @@
 {
-  "versionCode": 74,
-  "versionName": "1.5.9.41",
-  "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Textos UTF-8 corregidos en toda la app, Ajustes sin tarjeta de servidor (conexion fija wss://sene.onrender.com), notificaciones y llamadas dentro/fuera de la app.",
-  "sha256": "77CCFFD8889F1E91B027AF3574E0477BC5F3BEAA7B8A6151537BB4B06C7E9A8B",
-  "force": false
+    "force":  false,
+    "notes":  "Arreglos: la llamada se queda minimizada, estado En línea se actualiza al entrar, y la app abre sin internet sin cerrarse.",
+    "versionName":  "1.5.9.42",
+    "sha256":  "AC799FBD04868084D6321063DC69D6032C1C05545222A530ADB6BDFE2D38E4CD",
+    "versionCode":  75,
+    "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
 }
-
-
-
-
-
-
-
-
-
