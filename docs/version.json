@@ -1,11 +1,12 @@
 {
-  "versionCode": 73,
-  "versionName": "1.5.9.40",
+  "versionCode": 74,
+  "versionName": "1.5.9.41",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Ajustes mas limpios (sin quitar funciones). Llamadas a usuarios desconectados con notificacion push.",
-  "sha256": "C9AA6ADE6178910EB4E8729FB5645D2067B35B65F1BD90410226A794B4E5D92E",
+  "notes": "Textos UTF-8 corregidos en toda la app, Ajustes sin tarjeta de servidor (conexion fija wss://sene.onrender.com), notificaciones y llamadas dentro/fuera de la app.",
+  "sha256": "77CCFFD8889F1E91B027AF3574E0477BC5F3BEAA7B8A6151537BB4B06C7E9A8B",
   "force": false
 }
+
 
 
 
