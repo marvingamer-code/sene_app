@@ -1,8 +1,8 @@
 {
     "force":  false,
-    "notes":  "Arreglos: la llamada se queda minimizada, estado En línea se actualiza al entrar, y la app abre sin internet sin cerrarse.",
-    "versionName":  "1.5.9.42",
-    "sha256":  "AC799FBD04868084D6321063DC69D6032C1C05545222A530ADB6BDFE2D38E4CD",
-    "versionCode":  75,
+    "notes":  "Burbuja flotante solo fuera de VOX en llamadas privadas y grupales; soporte de token de voz LiveKit en el servidor.",
+    "versionName":  "1.5.9.43",
+    "sha256":  "C12943D5857F4B011AB0099789E0DDDF847ED37A224FDAA1505709208FBEB6CC",
+    "versionCode":  76,
     "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
 }
