@@ -507,6 +507,7 @@
     const CONFIG = {
       SUPABASE_URL: 'https://wxxhrkinmlvjhaeoqwok.supabase.co',
       SUPABASE_ANON_KEY: 'sb_publishable_BFreQJvYrSAxwEisFGjgjw_PqTbMW2q',
+      SERVER_URL: 'https://sene.onrender.com',
       TABLE: 'vox_support_messages',
       ADMIN_PIN: 'marvin16' // cambia este PIN antes de subirlo a GitHub
     };
@@ -514,6 +515,8 @@
     if (_pin !== CONFIG.ADMIN_PIN) { document.body.innerHTML = '<div style="padding:40px;color:#fff;font-family:system-ui">Acceso denegado.</div>'; throw new Error('Acceso denegado'); }
 
     let allMessages = [];
+    let rawAccounts = [];
+    let profiles = [];
     let accounts = [];
     let blocked = [];
     let selectedUser = null;
@@ -563,7 +566,8 @@
 
     function accountName(username) {
       const a = accounts.find(x => (x.username || '').toLowerCase() === String(username || '').toLowerCase());
-      return a ? ([a.first_name, a.last_name].filter(Boolean).join(' ').trim() || a.username) : username;
+      if (!a) return username;
+      return [a.first_name, a.last_name].filter(Boolean).join(' ').trim() || a.displayName || a.username;
     }
 
     function groupByUser(messages) {
@@ -645,16 +649,60 @@
       }
     }
 
+    // La fuente de usuarios es la unión de vox_accounts (quienes pueden entrar)
+    // y profiles (quienes tienen perfil). Así el panel muestra TODOS los usuarios
+    // de la base de datos aunque todavía no tengan cuenta con contraseña.
+    function mergeAccounts() {
+      const byName = new Map();
+      for (const p of profiles) {
+        const u = String(p.username || '').trim().toLowerCase();
+        if (!u) continue;
+        byName.set(u, {
+          username: u,
+          first_name: '',
+          last_name: '',
+          password_hash: '',
+          created_at: null,
+          displayName: String(p.display_name || '').trim(),
+          hasAccount: false
+        });
+      }
+      for (const a of rawAccounts) {
+        const u = String(a.username || '').trim().toLowerCase();
+        if (!u) continue;
+        const prev = byName.get(u);
+        byName.set(u, {
+          ...a,
+          username: u,
+          displayName: prev ? prev.displayName : '',
+          hasAccount: true
+        });
+      }
+      accounts = [...byName.values()].sort((a, b) => a.username.localeCompare(b.username));
+      document.getElementById('usersCount').textContent =
+        `${accounts.length} usuario(s) · ${rawAccounts.length} cuenta(s)`;
+      document.getElementById('broadcastCount').textContent =
+        `${accounts.length} usuario(s) recibirán el mensaje`;
+      renderUsers();
+      renderAccounts();
+    }
+
     async function loadAccounts() {
       try {
-        accounts = await api('/rest/v1/vox_accounts?select=username,first_name,last_name,password_hash,created_at&order=username.asc&limit=5000');
-        document.getElementById('usersCount').textContent = `${accounts.length} cuenta(s)`;
-        document.getElementById('broadcastCount').textContent = `${accounts.length} usuario(s) recibirán el mensaje`;
-        renderUsers();
-        renderAccounts();
+        rawAccounts = await api('/rest/v1/vox_accounts?select=username,first_name,last_name,password_hash,created_at&order=username.asc&limit=5000');
+        mergeAccounts();
       } catch (e) {
         document.getElementById('accountsBody').innerHTML = `<tr><td colspan="5" class="empty error">Error: ${escapeHtml(e.message || e)}</td></tr>`;
       }
+    }
+
+    async function loadProfiles() {
+      try {
+        profiles = await api('/rest/v1/profiles?select=username,display_name,last_seen&order=username.asc&limit=5000');
+      } catch (_) {
+        profiles = [];
+      }
+      mergeAccounts();
     }
 
     async function loadBlocked() {
@@ -672,7 +720,7 @@
       const blockedSet = new Set(blocked.map(b => (b.username || '').toLowerCase()));
       const q = (accountsSearch.value || '').trim().toLowerCase();
       const list = accounts.filter(a => {
-        const full = `${a.username || ''} ${a.first_name || ''} ${a.last_name || ''}`.toLowerCase();
+        const full = `${a.username || ''} ${a.first_name || ''} ${a.last_name || ''} ${a.displayName || ''}`.toLowerCase();
         return !q || full.includes(q);
       });
       if (!list.length) {
@@ -682,16 +730,22 @@
       document.getElementById('accountsBody').innerHTML = list.map(a => {
         const u = a.username;
         const isBlocked = blockedSet.has(u.toLowerCase());
+        const hasAccount = a.hasAccount !== false;
         const visible = shownHashes.has(u.toLowerCase());
-        const hash = visible ? escapeHtml(a.password_hash || '') : '••••••••••••••••';
+        const hashCell = hasAccount
+          ? `<span class="hash">${visible ? escapeHtml(a.password_hash || '') : '••••••••••••••••'}</span> <button class="ghost small" data-hash="${escapeHtml(u)}">${visible ? 'Ocultar' : 'Ver'}</button>`
+          : '<span class="hash">—</span>';
+        const statusCell = isBlocked
+          ? '<span style="color:var(--danger)">Bloqueado</span>'
+          : (hasAccount ? 'Activo' : '<span style="color:var(--muted)">Sin cuenta (solo perfil)</span>');
         return `<tr>
       <td><strong>${escapeHtml(u)}</strong></td>
-      <td>${escapeHtml([a.first_name, a.last_name].filter(Boolean).join(' '))}</td>
-      <td><span class="hash">${hash}</span> <button class="ghost small" data-hash="${escapeHtml(u)}">${visible ? 'Ocultar' : 'Ver'}</button></td>
-      <td>${isBlocked ? '<span style="color:var(--danger)">Bloqueado</span>' : 'Activo'}</td>
+      <td>${escapeHtml([a.first_name, a.last_name].filter(Boolean).join(' ') || a.displayName || '')}</td>
+      <td>${hashCell}</td>
+      <td>${statusCell}</td>
       <td><div class="actions-cell">
         <button class="ghost small" data-chat-user="${escapeHtml(u)}">Chatear</button>
-        <button class="ghost small" data-reset="${escapeHtml(u)}">Cambiar contraseña</button>
+        ${hasAccount ? `<button class="ghost small" data-reset="${escapeHtml(u)}">Cambiar contraseña</button>` : ''}
         <button class="ghost small" data-toggle-block="${escapeHtml(u)}" data-blocked="${isBlocked}">${isBlocked ? 'Desbloquear' : 'Bloquear'}</button>
         <button class="danger small" data-delete="${escapeHtml(u)}">Eliminar</button>
       </div></td>
@@ -752,13 +806,166 @@
       }
     }
 
+    // ---- Borrado total de una cuenta (Supabase + Storage + servidor) ----
+    const VOX_FILE_RE = /Vox\/[A-Za-z0-9._-]+/g;
+
+    function voxPaths(...values) {
+      const out = [];
+      for (const v of values) {
+        const s = String(v || '');
+        if (!s) continue;
+        for (const m of s.matchAll(VOX_FILE_RE)) out.push(m[0]);
+      }
+      return out;
+    }
+
+    async function deleteVoxFiles(paths) {
+      let deleted = 0;
+      for (const p of paths) {
+        try {
+          const res = await fetch(`${CONFIG.SUPABASE_URL}/storage/v1/object/${p}`, {
+            method: 'DELETE',
+            headers: headers()
+          });
+          if (res.ok || res.status === 404) deleted++;
+        } catch (_) {}
+      }
+      return deleted;
+    }
+
+    async function wipeServerAccount(username, allowPrompt) {
+      let token = sessionStorage.getItem('vox_admin_wipe_token') || '';
+      const call = async () => fetch(`${CONFIG.SERVER_URL}/api/delete_account`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(token ? { 'x-admin-token': token } : {}) },
+        body: JSON.stringify({ username })
+      });
+      let res = await call();
+      if (res.status === 403 && allowPrompt) {
+        const entered = prompt('Clave de borrado del servidor (ADMIN_WIPE_TOKEN configurada en Render):');
+        if (entered && entered.trim()) {
+          token = entered.trim();
+          res = await call();
+          if (res.ok) sessionStorage.setItem('vox_admin_wipe_token', token);
+        }
+      }
+      const body = await res.json().catch(() => ({}));
+      return { status: res.status, ok: res.ok, body };
+    }
+
     async function deleteAccount(username) {
-      if (!confirm(`¿ELIMINAR la cuenta de @${username}? No podrá volver a entrar a VOX. Sus mensajes anteriores no se borran.`)) return;
-      try {
-        await api(`/rest/v1/vox_accounts?username=eq.${encodeURIComponent(username)}`, { method: 'DELETE' });
-        await api(`/rest/v1/vox_blocked_users?username=eq.${encodeURIComponent(username)}`, { method: 'DELETE' });
-        await loadAccounts();
-      } catch (e) { alert('No se pudo eliminar: ' + (e.message || e)); }
+      const u = String(username || '').trim().toLowerCase();
+      if (!u) return;
+      if (!confirm(`¿BORRAR TOTALMENTE a @${u}?\n\nSe eliminan de Supabase su cuenta, perfil, amistades, solicitudes, grupos creados, mensajes, estados, likes/vistas, mensajes de soporte y archivos del bucket Vox; también se limpia su presencia y memoria en el servidor Render.\n\nNO SE PUEDE DESHACER.`)) return;
+
+      const errors = [];
+      const get = async (path) => {
+        try { return await api(path); }
+        catch (e) { errors.push(path.split('?')[0] + ': ' + (e.message || e)); return []; }
+      };
+      const del = async (path) => {
+        try { await api(path, { method: 'DELETE' }); }
+        catch (e) { errors.push(path.split('?')[0] + ': ' + (e.message || e)); }
+      };
+      const delIn = async (table, col, values) => {
+        const ids = [...new Set(values.map(String).filter(Boolean))];
+        for (let i = 0; i < ids.length; i += 200) {
+          await del(`/rest/v1/${table}?${col}=in.(${ids.slice(i, i + 200).join(',')})`);
+        }
+      };
+      const isU = v => String(v || '').trim().toLowerCase() === u;
+      const eqU = 'eq.' + encodeURIComponent(u);
+
+      // 1) Leer todo antes de borrar para saber qué filas y archivos hay que quitar
+      const [profRows, statusRows, allStatuses, groupRows, allMembers, msgRows] = await Promise.all([
+        get(`/rest/v1/profiles?username=${eqU}&select=username,avatar_path,cover_path`),
+        get(`/rest/v1/statuses?%22user%22=${eqU}&select=id,%22user%22,media_path,art_path`),
+        get('/rest/v1/statuses?select=id,media_path,art_path&limit=5000'),
+        get('/rest/v1/voice_groups?select=id,name,created_by,photo_path&limit=5000'),
+        get('/rest/v1/voice_group_members?select=group_id,username&limit=5000'),
+        get('/rest/v1/messages?select=id,conversation,sender,text,reply_status_thumb&limit=5000')
+      ]);
+
+      const membersByGroup = new Map();
+      for (const m of allMembers) {
+        const g = String(m.group_id || '');
+        if (!membersByGroup.has(g)) membersByGroup.set(g, new Set());
+        membersByGroup.get(g).add(String(m.username || '').trim().toLowerCase());
+      }
+      // Se borran los grupos creados por la cuenta y los que se quedan sin nadie más.
+      const deletedGroupIds = new Set();
+      for (const g of groupRows) {
+        const members = membersByGroup.get(g.id) || new Set();
+        const others = [...members].filter(x => x !== u);
+        if (isU(g.created_by) || others.length === 0) deletedGroupIds.add(g.id);
+      }
+      const dmWithU = c => {
+        const s = String(c || '');
+        return s.startsWith('dm:') && s.slice(3).split('|').map(x => x.trim().toLowerCase()).includes(u);
+      };
+      const deletedMsgRows = msgRows.filter(m =>
+        dmWithU(m.conversation) || isU(m.sender) || deletedGroupIds.has(m.conversation)
+      );
+      const deletedMsgIds = new Set(deletedMsgRows.map(m => String(m.id)));
+      const deletedStatusIds = new Set(statusRows.map(s => String(s.id)));
+
+      // Archivos propios candidatos, menos los que todavía usa otro registro
+      const candidate = new Set();
+      for (const p of profRows) for (const f of voxPaths(p.avatar_path, p.cover_path)) candidate.add(f);
+      for (const s of statusRows) for (const f of voxPaths(s.media_path, s.art_path)) candidate.add(f);
+      for (const g of groupRows.filter(g => deletedGroupIds.has(g.id))) for (const f of voxPaths(g.photo_path)) candidate.add(f);
+      for (const m of deletedMsgRows) for (const f of voxPaths(m.text, m.reply_status_thumb)) candidate.add(f);
+
+      const stillUsed = new Set();
+      for (const p of profiles.filter(p => !isU(p.username))) for (const f of voxPaths(p.avatar_path, p.cover_path)) stillUsed.add(f);
+      for (const s of allStatuses.filter(s => !deletedStatusIds.has(String(s.id)))) for (const f of voxPaths(s.media_path, s.art_path)) stillUsed.add(f);
+      for (const g of groupRows.filter(g => !deletedGroupIds.has(g.id))) for (const f of voxPaths(g.photo_path)) stillUsed.add(f);
+      for (const m of msgRows.filter(m => !deletedMsgIds.has(String(m.id)))) for (const f of voxPaths(m.text, m.reply_status_thumb)) stillUsed.add(f);
+      for (const m of allMessages.filter(m => !isU(m.username))) for (const f of voxPaths(m.message)) stillUsed.add(f);
+      const filesToDelete = [...candidate].filter(f => !stillUsed.has(f));
+
+      // 2) Primero los archivos del bucket "Vox"
+      const deletedFiles = await deleteVoxFiles(filesToDelete);
+
+      // 3) Después todas las filas de Supabase
+      await delIn('music_status_likes', 'status_id', deletedStatusIds);
+      await delIn('music_status_views', 'status_id', deletedStatusIds);
+      await del(`/rest/v1/music_status_likes?username=${eqU}`);
+      await del(`/rest/v1/music_status_views?username=${eqU}`);
+      await del(`/rest/v1/statuses?%22user%22=${eqU}`);
+      await delIn('messages', 'id', deletedMsgIds);
+      await delIn('voice_groups', 'id', deletedGroupIds);
+      await delIn('voice_group_members', 'group_id', deletedGroupIds);
+      await del(`/rest/v1/voice_group_members?username=${eqU}`);
+      await del(`/rest/v1/vox_friends?username=${eqU}`);
+      await del(`/rest/v1/vox_friends?friend=${eqU}`);
+      await del(`/rest/v1/vox_friend_requests?from_username=${eqU}`);
+      await del(`/rest/v1/vox_friend_requests?to_username=${eqU}`);
+      await del(`/rest/v1/vox_support_messages?username=${eqU}`);
+      await del(`/rest/v1/vox_blocked_users?username=${eqU}`);
+      await del(`/rest/v1/vox_accounts?username=${eqU}`);
+      await del(`/rest/v1/profiles?username=${eqU}`);
+
+      // 4) Y por último la memoria del servidor Render
+      let wipe;
+      try { wipe = await wipeServerAccount(u, true); }
+      catch (e) { wipe = { ok: false, status: 0, body: { message: e.message || e } }; }
+
+      await Promise.all([loadMessages(), loadAccounts(), loadProfiles(), loadBlocked()]);
+
+      let serverMsg = 'servidor Render: limpio';
+      if (wipe.status === 503) {
+        serverMsg = 'servidor Render: NO limpio (configura ADMIN_WIPE_TOKEN en Render y vuelve a pulsar Eliminar)';
+      } else if (wipe.status === 403) {
+        serverMsg = 'servidor Render: NO limpio (clave incorrecta)';
+      } else if (!wipe.ok) {
+        serverMsg = 'servidor Render: NO limpio (' + (wipe.body.reason || wipe.status || 'error') + ')';
+      }
+      const summary = `Borrado de @${u} completado en Supabase.\n` +
+        `Mensajes: ${deletedMsgIds.size} · Estados: ${deletedStatusIds.size} · Grupos: ${deletedGroupIds.size} · Archivos: ${deletedFiles}/${filesToDelete.length}\n` +
+        serverMsg +
+        (errors.length ? `\n\nAvisos:\n${errors.slice(0, 6).join('\n')}` : '');
+      alert(summary);
     }
 
     function renderBlocked() {
@@ -887,7 +1094,7 @@
     }
     document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
-    refreshBtn.addEventListener('click', () => Promise.all([loadMessages(), loadAccounts(), loadBlocked()]));
+    refreshBtn.addEventListener('click', () => Promise.all([loadMessages(), loadAccounts(), loadProfiles(), loadBlocked()]));
     inboxSearch.addEventListener('input', renderUsers);
     accountsSearch.addEventListener('input', renderAccounts);
     sendBtn.addEventListener('click', sendInbox);
@@ -900,7 +1107,7 @@
     document.getElementById('fileBroadcast').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) uploadAttachment('broadcast', f); });
     document.querySelectorAll('[data-clear-attach]').forEach(btn => btn.addEventListener('click', () => clearAttachment(btn.dataset.clearAttach)));
 
-    Promise.all([loadMessages(), loadAccounts(), loadBlocked()]);
+    Promise.all([loadMessages(), loadAccounts(), loadProfiles(), loadBlocked()]);
   </script>
 </body>
 
