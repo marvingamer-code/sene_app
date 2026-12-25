@@ -1,9 +1,10 @@
 {
     "force":  false,
-    "notes":  "Arreglo de llamadas: el timbre suena dentro/fuera de la app con pantalla encendida; corrige eco y audio perdido en llamadas privadas/grupales por mayúsculas en la sala.",
-    "versionName":  "1.5.9.44",
-    "sha256":  "E7AC84D78B4CF69693DEEE0ECB511FA4EE8559B111CDD9F58F1DE2C2758797FE",
-    "versionCode":  77,
+    "notes":  "Corrige llamadas: elimina salas fantasma que marcaban ocupado a un contacto o a ti, limpia el estado al volver a llamar y no cierra la app al colgar.",
+    "versionName":  "1.5.9.45",
+    "sha256":  "A4BAAC35427F93E1C994D7D61E73EDD8A06A69027A2937114D171A3E52537DE8",
+    "versionCode":  78,
     "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
 }
+
 
