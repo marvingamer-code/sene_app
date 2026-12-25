@@ -1,8 +1,9 @@
 {
     "force":  false,
-    "notes":  "Burbuja flotante solo fuera de VOX en llamadas privadas y grupales; soporte de token de voz LiveKit en el servidor.",
-    "versionName":  "1.5.9.43",
-    "sha256":  "C12943D5857F4B011AB0099789E0DDDF847ED37A224FDAA1505709208FBEB6CC",
-    "versionCode":  76,
+    "notes":  "Arreglo de llamadas: el timbre suena dentro/fuera de la app con pantalla encendida; corrige eco y audio perdido en llamadas privadas/grupales por mayúsculas en la sala.",
+    "versionName":  "1.5.9.44",
+    "sha256":  "E7AC84D78B4CF69693DEEE0ECB511FA4EE8559B111CDD9F58F1DE2C2758797FE",
+    "versionCode":  77,
     "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
 }
+
