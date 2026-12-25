@@ -857,6 +857,8 @@
       const u = String(username || '').trim().toLowerCase();
       if (!u) return;
       if (!confirm(`¿BORRAR TOTALMENTE a @${u}?\n\nSe eliminan de Supabase su cuenta, perfil, amistades, solicitudes, grupos creados, mensajes, estados, likes/vistas, mensajes de soporte y archivos del bucket Vox; también se limpia su presencia y memoria en el servidor Render.\n\nNO SE PUEDE DESHACER.`)) return;
+      document.getElementById('usersCount').textContent = `Borrando @${u}...`;
+      try {
 
       const errors = [];
       const get = async (path) => {
@@ -868,7 +870,7 @@
         catch (e) { errors.push(path.split('?')[0] + ': ' + (e.message || e)); }
       };
       const delIn = async (table, col, values) => {
-        const ids = [...new Set(values.map(String).filter(Boolean))];
+        const ids = [...new Set(Array.from(values, String).filter(Boolean))];
         for (let i = 0; i < ids.length; i += 200) {
           await del(`/rest/v1/${table}?${col}=in.(${ids.slice(i, i + 200).join(',')})`);
         }
@@ -966,6 +968,10 @@
         serverMsg +
         (errors.length ? `\n\nAvisos:\n${errors.slice(0, 6).join('\n')}` : '');
       alert(summary);
+      } catch (e) {
+        await Promise.all([loadMessages(), loadAccounts(), loadProfiles(), loadBlocked()]).catch(() => {});
+        alert('No se pudo completar el borrado: ' + (e.message || e));
+      }
     }
 
     function renderBlocked() {
