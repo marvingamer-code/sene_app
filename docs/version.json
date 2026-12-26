@@ -1,8 +1,9 @@
 {
     "force":  false,
-    "notes":  "Corrige cierre al llamar cuando el servidor responde ocupado: captura errores de señal en la app y evita que VOX se detenga (caso lusia16/llamada ocupada).",
-    "versionName":  "1.5.9.48",
-    "sha256":  "9A13F1C7347D8068409AB4905EABEFD3D8A5C148451B18643CBE16C9098267A4",
-    "versionCode":  81,
+    "notes":  "Corrige botón Llamar que no hacía nada tras una llamada: detecta socket caído, reconecta y muestra aviso; además evita cierres por respuestas de señal.",
+    "versionName":  "1.5.9.49",
+    "sha256":  "06B658F5727E46D9E1A729B21DEF3F3C952671D5184C6DBE9FB94229D68A7996",
+    "versionCode":  82,
     "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
 }
+
