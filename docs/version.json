@@ -1,9 +1,9 @@
 {
     "force":  false,
-    "notes":  "Corrige botón Llamar que no hacía nada tras una llamada: detecta socket caído, reconecta y muestra aviso; además evita cierres por respuestas de señal.",
-    "versionName":  "1.5.9.49",
-    "sha256":  "06B658F5727E46D9E1A729B21DEF3F3C952671D5184C6DBE9FB94229D68A7996",
-    "versionCode":  82,
+    "notes":  "Corrige flujo de llamadas: al contestar el receptor, el que llama también entra a la llamada; muestra pantalla de llamando para poder colgar; y evita bloqueo al reenviar llamada.",
+    "versionName":  "1.5.9.50",
+    "sha256":  "89923BDE41E079D709745DC0C08C8A4FA4A63BA3FB04AFAE7DEF78E2124E7282",
+    "versionCode":  83,
     "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
 }
 
