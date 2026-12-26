@@ -1,9 +1,10 @@
 {
     "force":  false,
-    "notes":  "Corrige flujo de llamadas: al contestar el receptor, el que llama también entra a la llamada; muestra pantalla de llamando para poder colgar; y evita bloqueo al reenviar llamada.",
-    "versionName":  "1.5.9.50",
-    "sha256":  "89923BDE41E079D709745DC0C08C8A4FA4A63BA3FB04AFAE7DEF78E2124E7282",
-    "versionCode":  83,
+    "notes":  "Arregla llamadas: ya no se cortan solas por reconexión de señal, el que llama entra al contestar, suena mejor fuera de la app y se pide permiso de notificaciones.",
+    "versionName":  "1.5.9.51",
+    "sha256":  "E98E979D746D55BB1B20E64E63BC596B1C0210662D444F7C76BA552683BA495F",
+    "versionCode":  84,
     "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
 }
+
 
