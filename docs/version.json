@@ -1,11 +1,8 @@
 {
     "force":  false,
-    "notes":  "Corrige cierre al iniciar llamada: blinda inicio/cierre de llamada, elimina rebote que cancelaba la llamada nueva y evita que un error de audio cierre la app.",
-    "versionName":  "1.5.9.46",
-    "sha256":  "F8760DB2B6BE39707F52E7F936E1158C8CF4F4F459B885D5BF694F9EB26EE348",
-    "versionCode":  79,
+    "notes":  "Corrige cierre al presionar Llamar: blinda inicio y cierre de llamada, evita rebote que cancelaba la llamada nueva y captura errores de audio/servicio para que la app no se detenga.",
+    "versionName":  "1.5.9.47",
+    "sha256":  "64B8760AE0E95D46D11774737E4EA8108FDF6A819B79C7D3043A184D25EEF6CE",
+    "versionCode":  80,
     "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
 }
-
-
-
