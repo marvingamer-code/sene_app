@@ -1,10 +1,8 @@
 {
-    "force":  false,
-    "notes":  "Arregla llamadas: ya no se cortan solas por reconexión de señal, el que llama entra al contestar, suena mejor fuera de la app y se pide permiso de notificaciones.",
-    "versionName":  "1.5.9.51",
-    "sha256":  "E98E979D746D55BB1B20E64E63BC596B1C0210662D444F7C76BA552683BA495F",
-    "versionCode":  84,
-    "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
+  "versionCode": 85,
+  "versionName": "1.5.9.52",
+  "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
+  "notes": "Arregla llamadas: no se cortan solas por reconexión, entra la llamada al contestar, mejor aviso de llamada y audio más estable.",
+  "sha256": "8EEC7A82B931DA9ACD1DDD9AE2E41439981AC17DE4604CBFD365B167B51D88D8",
+  "force": false
 }
-
-
