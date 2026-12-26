@@ -1,8 +1,8 @@
 {
     "force":  false,
-    "notes":  "Corrige cierre al presionar Llamar: blinda inicio y cierre de llamada, evita rebote que cancelaba la llamada nueva y captura errores de audio/servicio para que la app no se detenga.",
-    "versionName":  "1.5.9.47",
-    "sha256":  "64B8760AE0E95D46D11774737E4EA8108FDF6A819B79C7D3043A184D25EEF6CE",
-    "versionCode":  80,
+    "notes":  "Corrige cierre al llamar cuando el servidor responde ocupado: captura errores de señal en la app y evita que VOX se detenga (caso lusia16/llamada ocupada).",
+    "versionName":  "1.5.9.48",
+    "sha256":  "9A13F1C7347D8068409AB4905EABEFD3D8A5C148451B18643CBE16C9098267A4",
+    "versionCode":  81,
     "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
 }
