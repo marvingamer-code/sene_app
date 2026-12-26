@@ -1,8 +1,8 @@
 {
-  "versionCode": 86,
-  "versionName": "1.5.9.53",
+  "versionCode": 88,
+  "versionName": "1.5.9.55",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Corrige que el que llama se quedara en Conectando: ahora entra a la llamada al contestar, con audio para ambos, y no se corta sola por reconexión.",
-  "sha256": "1D170B6EFC1959E1B0752C54E0C376AFF5FB655080F3E024026ACB4296C2C3B5",
+  "notes": "Bloqueo de app: para activar huella hay que crear antes un PIN o patrón de VOX como respaldo; se puede entrar con ese respaldo y cambiar PIN y patrón en cualquier momento. Incluye los arreglos de llamadas.",
+  "sha256": "E62472B0AC7F1E20135587F86FAB6B25994685629C0BB72157890AED309E315B",
   "force": false
 }
