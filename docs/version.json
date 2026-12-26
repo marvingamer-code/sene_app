@@ -1,10 +1,11 @@
 {
     "force":  false,
-    "notes":  "Corrige llamadas: elimina salas fantasma que marcaban ocupado a un contacto o a ti, limpia el estado al volver a llamar y no cierra la app al colgar.",
-    "versionName":  "1.5.9.45",
-    "sha256":  "A4BAAC35427F93E1C994D7D61E73EDD8A06A69027A2937114D171A3E52537DE8",
-    "versionCode":  78,
+    "notes":  "Corrige cierre al iniciar llamada: blinda inicio/cierre de llamada, elimina rebote que cancelaba la llamada nueva y evita que un error de audio cierre la app.",
+    "versionName":  "1.5.9.46",
+    "sha256":  "F8760DB2B6BE39707F52E7F936E1158C8CF4F4F459B885D5BF694F9EB26EE348",
+    "versionCode":  79,
     "apkUrl":  "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk"
 }
+
 
 
