@@ -1,8 +1,8 @@
 {
-  "versionCode": 96,
-  "versionName": "1.5.9.63",
+  "versionCode": 97,
+  "versionName": "1.5.9.64",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Los botones Elegir imagen de fondo de pantalla y fondo de bloqueo abren el selector de fotos del sistema (galer\u00eda del tel\u00e9fono) con todas las im\u00e1genes. Se quit\u00f3 el selector interno.",
-  "sha256": "5987906008AEE463CA45B6B39471B2634B9C68AF651E16353850A32B74448BBB",
+  "notes": "Arreglo global de selectores del tel\u00e9fono para Redmi/HyperOS: Ajustes, chats, grupos, perfil, portada y estados abren la Galer\u00eda (ACTION_PICK) con respaldo de intents y sin cerrar VOX; c\u00e1mara protegida.",
+  "sha256": "BA4C79AF04037A3EF39EB33ECF51781978A57F3EE80FAEB4CE47FA90C0E7931D",
   "force": false
 }
