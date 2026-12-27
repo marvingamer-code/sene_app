@@ -1,8 +1,8 @@
 {
-  "versionCode": 97,
-  "versionName": "1.5.9.64",
+  "versionCode": 98,
+  "versionName": "1.5.9.65",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Arreglo global de selectores del tel\u00e9fono para Redmi/HyperOS: Ajustes, chats, grupos, perfil, portada y estados abren la Galer\u00eda (ACTION_PICK) con respaldo de intents y sin cerrar VOX; c\u00e1mara protegida.",
-  "sha256": "BA4C79AF04037A3EF39EB33ECF51781978A57F3EE80FAEB4CE47FA90C0E7931D",
+  "notes": "Reescritura total de selectores: se elimina ActivityResultRegistry (causa de Can only use lower 16 bits for requestcode) y se usa startActivityForResult con codigos fijos. Ajustes, chat, archivos, camara, permisos, perfil, portada, grupos y estados abren la Galeria del telefono.",
+  "sha256": "58B4C6800A1840837B0AE8A5C42B0564224282DB890BF0613D48069560E7F77E",
   "force": false
 }
