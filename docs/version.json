@@ -1,8 +1,8 @@
 {
-  "versionCode": 94,
-  "versionName": "1.5.9.61",
+  "versionCode": 95,
+  "versionName": "1.5.9.62",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Arregla el botón Elegir imagen en Ajustes para fondo de pantalla y fondo de bloqueo: ahora abre la galería del teléfono correctamente.",
-  "sha256": "487BCFE9B6F3375487372FBF694EDE97952AA379391235A3962209D6416ACCA1",
+  "notes": "Reescribe el selector de imagen en Ajustes: abre la galer\u00eda del tel\u00e9fono con varios m\u00e9todos y a\u00f1ade un selector propio de fotos como respaldo, para fondo de pantalla y fondo de bloqueo.",
+  "sha256": "33244429F589D151712B563C1C45DBAFB2D4EC8762AEF7E80B46502E55DF9357",
   "force": false
 }
