@@ -1,8 +1,8 @@
 {
-  "versionCode": 98,
-  "versionName": "1.5.9.65",
+  "versionCode": 99,
+  "versionName": "1.5.9.66",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Reescritura total de selectores: se elimina ActivityResultRegistry (causa de Can only use lower 16 bits for requestcode) y se usa startActivityForResult con codigos fijos. Ajustes, chat, archivos, camara, permisos, perfil, portada, grupos y estados abren la Galeria del telefono.",
-  "sha256": "58B4C6800A1840837B0AE8A5C42B0564224282DB890BF0613D48069560E7F77E",
+  "notes": "Corregidos los fondos: el de bloqueo ahora se ve al instante en VOX y se aplica al bloqueo del telefono (HyperOS/MIUI ofrece elegir Pantalla de bloqueo); al quitarlo vuelve el fondo que ya tenia. El fondo de pantalla se aplica al instante sin cerrar la app.",
+  "sha256": "0C52AD0A84EFD1368E41101072DAADAEC8A446FC05BFA2A0B16E261BC21E034F",
   "force": false
 }
