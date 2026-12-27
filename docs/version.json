@@ -1,8 +1,8 @@
 {
-  "versionCode": 93,
-  "versionName": "1.5.9.60",
+  "versionCode": 94,
+  "versionName": "1.5.9.61",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Corrige apertura de galería para fondo de bloqueo y fondo normal en Ajustes (selector de documentos compatible). Fondo de bloqueo usa imagen del login por defecto o imagen elegida.",
-  "sha256": "AA52B90BCEF7BD478128FA080AA692D1CDAED61E9589F5CAF03D91458635E7BA",
+  "notes": "Arregla el botón Elegir imagen en Ajustes para fondo de pantalla y fondo de bloqueo: ahora abre la galería del teléfono correctamente.",
+  "sha256": "487BCFE9B6F3375487372FBF694EDE97952AA379391235A3962209D6416ACCA1",
   "force": false
 }
