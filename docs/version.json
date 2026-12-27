@@ -1,9 +1,10 @@
 {
-  "versionCode": 90,
-  "versionName": "1.5.9.57",
+  "versionCode": 91,
+  "versionName": "1.5.9.58",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Fondo de bloqueo: usa la imagen del login por defecto o una imagen de galería elegida en Ajustes, con textos e iconos legibles. Incluye arreglos de llamada (nombre/foto/portada) y reducción de eco/doble audio.",
-  "sha256": "2986608F735569F509695AF0CD9D1372C7D259A3C1E5DF6C7D74666F25B8419E",
+  "notes": "Arregla cierre al elegir imagen de fondo de bloqueo en Ajustes. Fondo de bloqueo usa imagen del login por defecto o imagen de galería, con textos legibles. Incluye arreglos de llamada (nombre/foto/portada) y reducción de eco/doble audio.",
+  "sha256": "43E60CB994462A30A17845B5B7FC5FDA4F12098CE466780FD0B2FE04E6401925",
   "force": false
 }
+
 
