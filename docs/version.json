@@ -1,8 +1,8 @@
 {
-  "versionCode": 99,
-  "versionName": "1.5.9.66",
+  "versionCode": 100,
+  "versionName": "1.5.9.67",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Corregidos los fondos: el de bloqueo ahora se ve al instante en VOX y se aplica al bloqueo del telefono (HyperOS/MIUI ofrece elegir Pantalla de bloqueo); al quitarlo vuelve el fondo que ya tenia. El fondo de pantalla se aplica al instante sin cerrar la app.",
-  "sha256": "0C52AD0A84EFD1368E41101072DAADAEC8A446FC05BFA2A0B16E261BC21E034F",
+  "notes": "El fondo de bloqueo ahora es solo de VOX y ya no abre el selector de fondo del telefono. En chats y grupos se puede elegir mas de una imagen y mas de un archivo a la vez (hasta 10 por mensaje).",
+  "sha256": "1596216BB4B22AF6CFA368963D5C569F85447BA2BCC97E5AAFAE35E17D983C15",
   "force": false
 }
