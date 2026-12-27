@@ -1,8 +1,9 @@
 {
-  "versionCode": 88,
-  "versionName": "1.5.9.55",
+  "versionCode": 90,
+  "versionName": "1.5.9.57",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Bloqueo de app: para activar huella hay que crear antes un PIN o patrón de VOX como respaldo; se puede entrar con ese respaldo y cambiar PIN y patrón en cualquier momento. Incluye los arreglos de llamadas.",
-  "sha256": "E62472B0AC7F1E20135587F86FAB6B25994685629C0BB72157890AED309E315B",
+  "notes": "Fondo de bloqueo: usa la imagen del login por defecto o una imagen de galería elegida en Ajustes, con textos e iconos legibles. Incluye arreglos de llamada (nombre/foto/portada) y reducción de eco/doble audio.",
+  "sha256": "2986608F735569F509695AF0CD9D1372C7D259A3C1E5DF6C7D74666F25B8419E",
   "force": false
 }
+
