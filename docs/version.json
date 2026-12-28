@@ -1,8 +1,8 @@
 {
-  "versionCode": 100,
-  "versionName": "1.5.9.67",
+  "versionCode": 101,
+  "versionName": "1.5.9.68",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "El fondo de bloqueo ahora es solo de VOX y ya no abre el selector de fondo del telefono. En chats y grupos se puede elegir mas de una imagen y mas de un archivo a la vez (hasta 10 por mensaje).",
-  "sha256": "1596216BB4B22AF6CFA368963D5C569F85447BA2BCC97E5AAFAE35E17D983C15",
+  "notes": "Al crear un grupo ahora se pueden poner foto de perfil y portada, y se ven en la informacion del grupo. La foto y portada solo se borran del servidor cuando el creador las quita o las reemplaza (o elimina el grupo). En la informacion del grupo se arreglo la barra superior para que no quede debajo de la barra de estado y se anoadio boton para salir del grupo. Ejecuta server/VOX_GRUPOS_FOTO_PORTADA.sql en Supabase para la portada.",
+  "sha256": "6F1750316DE24D8022ACB61E8DC3819103366D29DFE6EC5F16D3AF909CD2EC87",
   "force": false
 }
