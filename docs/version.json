@@ -1,8 +1,8 @@
 {
-  "versionCode": 101,
-  "versionName": "1.5.9.68",
+  "versionCode": 102,
+  "versionName": "1.5.9.69",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Al crear un grupo ahora se pueden poner foto de perfil y portada, y se ven en la informacion del grupo. La foto y portada solo se borran del servidor cuando el creador las quita o las reemplaza (o elimina el grupo). En la informacion del grupo se arreglo la barra superior para que no quede debajo de la barra de estado y se anoadio boton para salir del grupo. Ejecuta server/VOX_GRUPOS_FOTO_PORTADA.sql en Supabase para la portada.",
-  "sha256": "6F1750316DE24D8022ACB61E8DC3819103366D29DFE6EC5F16D3AF909CD2EC87",
+  "notes": "Al crear grupo se puede poner foto y portada. La portada y foto solo se borran del servidor cuando el creador las quita o reemplaza (o elimina el grupo). En la info del grupo la portada y foto se ven como perfil de usuario y se arreglo la barra superior; hay boton para salir del grupo. Ejecuta server/VOX_GRUPOS_FOTO_PORTADA.sql en Supabase para la portada.",
+  "sha256": "0135DC93A58B217039C90E4DF45B036A04C44D23E05B20A9CE104A30EF52AC05",
   "force": false
 }
