@@ -1,8 +1,8 @@
 {
-  "versionCode": 102,
-  "versionName": "1.5.9.69",
+  "versionCode": 103,
+  "versionName": "1.5.9.70",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Al crear grupo se puede poner foto y portada. La portada y foto solo se borran del servidor cuando el creador las quita o reemplaza (o elimina el grupo). En la info del grupo la portada y foto se ven como perfil de usuario y se arreglo la barra superior; hay boton para salir del grupo. Ejecuta server/VOX_GRUPOS_FOTO_PORTADA.sql en Supabase para la portada.",
-  "sha256": "0135DC93A58B217039C90E4DF45B036A04C44D23E05B20A9CE104A30EF52AC05",
+  "notes": "Al dejar presionado un mensaje recibido puedes reaccionar con emojis (👍 ❤️ 😂 😮 😢 🙏 y mas). La reaccion se ve en la esquina del mensaje y se sincroniza en el chat. Tambien incluye foto/portada de grupo al crear y en la info del grupo estilo perfil. Ejecuta server/VOX_GRUPOS_FOTO_PORTADA.sql en Supabase para la portada del grupo.",
+  "sha256": "FE904B883DA76F5EED6712AF2B1AB983657E6B5B6A8E25096C608A7CCE457C5A",
   "force": false
 }
