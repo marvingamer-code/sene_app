@@ -1,8 +1,8 @@
 {
-  "versionCode": 104,
-  "versionName": "1.5.9.71",
+  "versionCode": 105,
+  "versionName": "1.5.9.72",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Las reacciones con emoji se guardan en la base de datos del chat (Supabase) y se cargan del historial, asi que no desaparecen al salir y volver a entrar y le llegan a la otra persona aunque estuviera desconectada. Se identifican por el id del mensaje y se sincronizan en chats y grupos.",
-  "sha256": "DE5D3702D9FB7BE5B05B7EA822ECA906843B6EBF6FA81B6C99C054AD95128EDB",
+  "notes": "Reacciones: ya no se ven como texto [[react]] en la lista de chats ni cuentan como mensajes no leidos; muestra Reaccionaste con emoji / Reacciono con emoji. Se guardan en Supabase y no se duplican. Notificaciones: las reacciones ya no se bloquean y muestran texto correcto; mensajes/archivos/respuestas/reacciones suenan y muestran aviso fuera de la app si Firebase y permisos estan activos.",
+  "sha256": "23C6FA029376FFFF3F9BEA0B5E24545DCF7850F6811EE97649219D16EB16C5A3",
   "force": false
 }
