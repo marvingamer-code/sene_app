@@ -1,8 +1,8 @@
 {
-  "versionCode": 106,
-  "versionName": "1.5.9.73",
+  "versionCode": 107,
+  "versionName": "1.5.9.74",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Llamada entrante: al recibir llamada carga el perfil real (nombre, foto y portada) desde servidor si no estaba en cache, para no mostrar solo el usuario. Reacciones/notificaciones: preview correcto y sin conteo falso en chats.",
-  "sha256": "2D3C1FF008AC0F6E1721D191620D4715322649DD905030B4D7EFA78DA9622E07",
+  "notes": "Llamadas: la notificacion de llamada usa nombre real del perfil (no el usuario Cell_...). La pantalla de llamada entrante carga foto/nombre/portada desde perfil local y servidor. Se intenta abrir pantalla de llamada entrante como refuerzo cuando llega la llamada en segundo plano/pantalla apagada.",
+  "sha256": "5F3F5418CC428760FEF68605739F272AAD112DBEDC149058202AD5D8D32F9C58",
   "force": false
 }
