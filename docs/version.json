@@ -1,8 +1,8 @@
 {
-  "versionCode": 105,
-  "versionName": "1.5.9.72",
+  "versionCode": 106,
+  "versionName": "1.5.9.73",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Reacciones: ya no se ven como texto [[react]] en la lista de chats ni cuentan como mensajes no leidos; muestra Reaccionaste con emoji / Reacciono con emoji. Se guardan en Supabase y no se duplican. Notificaciones: las reacciones ya no se bloquean y muestran texto correcto; mensajes/archivos/respuestas/reacciones suenan y muestran aviso fuera de la app si Firebase y permisos estan activos.",
-  "sha256": "23C6FA029376FFFF3F9BEA0B5E24545DCF7850F6811EE97649219D16EB16C5A3",
+  "notes": "Llamada entrante: al recibir llamada carga el perfil real (nombre, foto y portada) desde servidor si no estaba en cache, para no mostrar solo el usuario. Reacciones/notificaciones: preview correcto y sin conteo falso en chats.",
+  "sha256": "2D3C1FF008AC0F6E1721D191620D4715322649DD905030B4D7EFA78DA9622E07",
   "force": false
 }
