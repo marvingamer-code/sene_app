@@ -1,8 +1,8 @@
 {
-  "versionCode": 109,
-  "versionName": "1.5.9.76",
+  "versionCode": 110,
+  "versionName": "1.5.9.77",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "1) Chats privados y grupos: la barra de estado del telefono (arriba) y la barra de navegacion (abajo) ya quedan con el mismo color solido de la app; el fondo del chat solo se ve en la zona de mensajes y funciona con teclado abierto o cerrado. 2) Likes en perfiles: corazon rosa con contador en el borde de la foto (posicion tipo reloj a las 2). Puedes dar y quitar like a otros perfiles (1 por usuario), el contador se actualiza al momento y se guarda en servidor. Para activar likes ejecuta una vez server/VOX_PROFILE_LIKES.sql en Supabase (no borra datos).",
-  "sha256": "60E1C62644FE0CA36F0B2D6F928C73870EDFAF3C1136D60CAB190E5B43B5CB5D",
+  "notes": "Ajustes de textos: bloqueo y ajustes sin textos largos, chat sin 'Usuario:', estados con texto corto, campo de mensaje dice 'Escribe', 'ultima vez' mas corto, buscador con 'Buscar usuario' y textos de fondo/wallpaper simplificados.",
+  "sha256": "D1DB6A77836FD7D4DAE1484917F4F749653634A2973FBE98F700B28DF3773803",
   "force": false
 }
