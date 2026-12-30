@@ -1,8 +1,8 @@
 {
-  "versionCode": 108,
-  "versionName": "1.5.9.75",
+  "versionCode": 109,
+  "versionName": "1.5.9.76",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "1) Reacciones emoji fuera de la burbuja, flotantes en la esquina inferior derecha estilo WhatsApp (texto, voz, audio y archivos). 2) Corregido el borrado automatico de la foto de perfil y portada de grupos a las 24 horas: ejecuta una sola vez server/VOX_PROTEGER_FOTOS_GRUPOS.sql en Supabase y vuelve a subir la foto y portada de tu grupo. 3) Notificaciones de mensajes atrasados estilo WhatsApp: al abrir la app aunque hayan pasado dias, se reponen los avisos de mensajes no vistos con el nombre real de quien escribio, sin duplicados; FCM con TTL de 28 dias.",
-  "sha256": "695C1632A49F02C62BB8BD02F9EA063E61A7C27DC78D8A5AB0F4249F816E6CDA",
+  "notes": "1) Chats privados y grupos: la barra de estado del telefono (arriba) y la barra de navegacion (abajo) ya quedan con el mismo color solido de la app; el fondo del chat solo se ve en la zona de mensajes y funciona con teclado abierto o cerrado. 2) Likes en perfiles: corazon rosa con contador en el borde de la foto (posicion tipo reloj a las 2). Puedes dar y quitar like a otros perfiles (1 por usuario), el contador se actualiza al momento y se guarda en servidor. Para activar likes ejecuta una vez server/VOX_PROFILE_LIKES.sql en Supabase (no borra datos).",
+  "sha256": "60E1C62644FE0CA36F0B2D6F928C73870EDFAF3C1136D60CAB190E5B43B5CB5D",
   "force": false
 }
