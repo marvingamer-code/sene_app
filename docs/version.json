@@ -1,8 +1,8 @@
 {
-  "versionCode": 107,
-  "versionName": "1.5.9.74",
+  "versionCode": 108,
+  "versionName": "1.5.9.75",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Llamadas: la notificacion de llamada usa nombre real del perfil (no el usuario Cell_...). La pantalla de llamada entrante carga foto/nombre/portada desde perfil local y servidor. Se intenta abrir pantalla de llamada entrante como refuerzo cuando llega la llamada en segundo plano/pantalla apagada.",
-  "sha256": "5F3F5418CC428760FEF68605739F272AAD112DBEDC149058202AD5D8D32F9C58",
+  "notes": "1) Reacciones emoji fuera de la burbuja, flotantes en la esquina inferior derecha estilo WhatsApp (texto, voz, audio y archivos). 2) Corregido el borrado automatico de la foto de perfil y portada de grupos a las 24 horas: ejecuta una sola vez server/VOX_PROTEGER_FOTOS_GRUPOS.sql en Supabase y vuelve a subir la foto y portada de tu grupo. 3) Notificaciones de mensajes atrasados estilo WhatsApp: al abrir la app aunque hayan pasado dias, se reponen los avisos de mensajes no vistos con el nombre real de quien escribio, sin duplicados; FCM con TTL de 28 dias.",
+  "sha256": "695C1632A49F02C62BB8BD02F9EA063E61A7C27DC78D8A5AB0F4249F816E6CDA",
   "force": false
 }
