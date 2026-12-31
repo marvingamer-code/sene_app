@@ -1,8 +1,8 @@
 {
-  "versionCode": 110,
-  "versionName": "1.5.9.77",
+  "versionCode": 111,
+  "versionName": "1.5.9.78",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Ajustes de textos: bloqueo y ajustes sin textos largos, chat sin 'Usuario:', estados con texto corto, campo de mensaje dice 'Escribe', 'ultima vez' mas corto, buscador con 'Buscar usuario' y textos de fondo/wallpaper simplificados.",
-  "sha256": "D1DB6A77836FD7D4DAE1484917F4F749653634A2973FBE98F700B28DF3773803",
+  "notes": "1) Desliza entre pestanas: izquierda/derecha para cambiar entre Chat, Buscar y Ajustes. 2) Ajuste de tamano de texto en toda la app (muy pequeno hasta un poco grande). 3) En 'Tu estado': si no hay foto de perfil muestra iniciales, si hay foto la muestra, y si hay estado publicado se ve la vista previa del estado.",
+  "sha256": "43C43776632BE27024A2820121B4D53F1CF6762DA294B496CF52E0771F8FAE73",
   "force": false
 }
