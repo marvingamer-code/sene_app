@@ -1,8 +1,8 @@
 {
-  "versionCode": 112,
-  "versionName": "1.5.9.79",
+  "versionCode": 113,
+  "versionName": "1.5.9.80",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "1) La galeria del chat ahora muestra fotos Y videos juntos. 2) En las llamadas entrantes se muestra el nombre, foto de perfil y portada de quien llama en vez del id de sala. 3) Llamadas suenan aunque la app este cerrada: token FCM persistente, canal de timbre y notificacion prioritaria de Firebase.",
-  "sha256": "F1300C10E2666B62BE978214B9183768AB977A8CEA535E0201EF7F24FFED7E8A",
+  "notes": "Llamadas entrantes: ahora suena aunque la app este cerrada guardando el token FCM directamente en Supabase y mostrando notificacion de llamada del sistema; se abre la pantalla entrante al tocarla. Corregido que a quien recibe le apareciera solo 'Llamada' sin foto ni portada: se conserva el nombre y los participantes reales de quien llama.",
+  "sha256": "9A07C946356C9D17B620B66FD0F2D17DFBC24BD0633D3D53028CACB15AFAE698",
   "force": false
 }
