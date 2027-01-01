@@ -1,8 +1,8 @@
 {
-  "versionCode": 111,
-  "versionName": "1.5.9.78",
+  "versionCode": 112,
+  "versionName": "1.5.9.79",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "1) Desliza entre pestanas: izquierda/derecha para cambiar entre Chat, Buscar y Ajustes. 2) Ajuste de tamano de texto en toda la app (muy pequeno hasta un poco grande). 3) En 'Tu estado': si no hay foto de perfil muestra iniciales, si hay foto la muestra, y si hay estado publicado se ve la vista previa del estado.",
-  "sha256": "43C43776632BE27024A2820121B4D53F1CF6762DA294B496CF52E0771F8FAE73",
+  "notes": "1) La galeria del chat ahora muestra fotos Y videos juntos. 2) En las llamadas entrantes se muestra el nombre, foto de perfil y portada de quien llama en vez del id de sala. 3) Llamadas suenan aunque la app este cerrada: token FCM persistente, canal de timbre y notificacion prioritaria de Firebase.",
+  "sha256": "F1300C10E2666B62BE978214B9183768AB977A8CEA535E0201EF7F24FFED7E8A",
   "force": false
 }
