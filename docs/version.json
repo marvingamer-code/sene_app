@@ -1,8 +1,8 @@
 {
-  "versionCode": 113,
-  "versionName": "1.5.9.80",
+  "versionCode": 114,
+  "versionName": "1.5.9.81",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Llamadas entrantes: ahora suena aunque la app este cerrada guardando el token FCM directamente en Supabase y mostrando notificacion de llamada del sistema; se abre la pantalla entrante al tocarla. Corregido que a quien recibe le apareciera solo 'Llamada' sin foto ni portada: se conserva el nombre y los participantes reales de quien llama.",
-  "sha256": "9A07C946356C9D17B620B66FD0F2D17DFBC24BD0633D3D53028CACB15AFAE698",
+  "notes": "Llamadas: el que recibe ya no se queda en Conectando y se conecta bien al contestar. Estados: al elegir un video de la galeria puedes reproducirlo, verlo y oirlo antes de publicar en la misma pantalla del texto. Presencia: al salir de la app ya no apareces en linea. Llamadas con app cerrada: guarda token FCM en Supabase y usa notificacion de llamada del sistema (requiere redeploy del server y ejecutar VOX_PUSH_TOKENS.sql).",
+  "sha256": "35AA1670E43EB1BC216835B62F145E9FA340C61A40A7693CE74EF83DCCF29297",
   "force": false
 }
