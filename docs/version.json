@@ -1,8 +1,8 @@
 {
-  "versionCode": 114,
-  "versionName": "1.5.9.81",
+  "versionCode": 115,
+  "versionName": "1.5.9.82",
   "apkUrl": "https://github.com/marvingamer-code/sene_app/releases/latest/download/sene.apk",
-  "notes": "Llamadas: el que recibe ya no se queda en Conectando y se conecta bien al contestar. Estados: al elegir un video de la galeria puedes reproducirlo, verlo y oirlo antes de publicar en la misma pantalla del texto. Presencia: al salir de la app ya no apareces en linea. Llamadas con app cerrada: guarda token FCM en Supabase y usa notificacion de llamada del sistema (requiere redeploy del server y ejecutar VOX_PUSH_TOKENS.sql).",
-  "sha256": "35AA1670E43EB1BC216835B62F145E9FA340C61A40A7693CE74EF83DCCF29297",
+  "notes": "Estados: nuevo menú animado del + (YouTube/Música/Foto o video) en arco, pantalla completa para publicar, buscador de música y carga de todas las canciones del teléfono/SD. Al elegir video de galería se puede reproducir antes de publicar. Llamadas: el que recibe ya conecta bien y se mantiene nombre/foto/portada. Presencia: al salir de la app ya no apareces en línea. Llamadas con app cerrada: token FCM en Supabase y notificación de llamada (requiere redeploy del server y ejecutar VOX_PUSH_TOKENS.sql).",
+  "sha256": "265E510455A4F8A9C88ED1893954BF7017446D4A267A7D50B32D35D562741632",
   "force": false
 }
